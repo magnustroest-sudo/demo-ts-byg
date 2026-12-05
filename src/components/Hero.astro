@@ -1,6 +1,7 @@
 ---
 /**
- * Hero (spaak-layout, barber-typografi). Overskriften glider op linje for linje ved load.
+ * Hero (spaak-layout). H1 i almindelig skrift med stort begyndelsesbogstav (runde 4, december 2026).
+ * `font` vælger H1-fonten: standard Barlow (forsiden), 'general' = General Sans (/variant-a), 'fraunces' = Fraunces (/variant-b).
  * Baggrund: montage af fem af Tonnys egne projektklip (13 s løkke, uden lyd, 3,4 MB) – valgt i runde 3.
  * - Videoen hentes og afspilles kun ved lg+ uden reduced motion, og fader ind over poster-billedet.
  * - Mobil, tablet og reduced motion viser kun poster-billedet: desktop = montagens første billede,
@@ -8,12 +9,17 @@
  */
 import { getImage } from 'astro:assets';
 import { ArrowRight, Phone } from '@lucide/astro';
-import RatingPill from './RatingPill.astro';
+import RatingLine from './RatingLine.astro';
 import TrustStrip from './TrustStrip.astro';
 import { site } from '../data/site';
 // Montagens første billede (1280×720) og et stående billede fra samme klip (1080×1920), se assets/videoer/afledt/
 import desktop from '../assets/hero/montage-desktop.jpg';
 import mobil from '../assets/hero/montage-mobil.jpg';
+
+interface Props {
+  font?: 'general' | 'fraunces';
+}
+const { font } = Astro.props;
 
 const heroVideo = '/media/hero-montage.mp4';
 
@@ -34,7 +40,7 @@ const fallback = await getImage({ src: mobil, width: 828, format: 'webp' });
 const poster = await getImage({ src: desktop, width: 1280, format: 'webp' });
 ---
 
-<section class="hero on-dark" aria-labelledby="hero-titel">
+<section class:list={['hero on-dark', font && `hero--${font}`]} aria-labelledby="hero-titel">
   <div class="hero__media" aria-hidden="true">
     <picture>
       <source media="(min-width: 64rem)" type="image/avif" srcset={deskAvif} sizes="100vw" />
@@ -59,22 +65,18 @@ const poster = await getImage({ src: desktop, width: 1280, format: 'webp' });
 
   <div class="wrap hero__inner">
     <div class="max-w-hero">
-      <p class="eyebrow" data-reveal>Tømrer &amp; snedker&nbsp;·&nbsp;Birkerød</p>
-      <!-- Uden komma: med tæt linjeafstand ramte kommaet hullet mellem "TIL" og "IGEN" og lignede en apostrof. -->
-      <h1 id="hero-titel" class="t-display mt-4">
-        <span class="hero-line"><span>Tømreren du</span></span> <span class="hero-line"><span style="--i:1">ringer til igen</span></span>
-      </h1>
+      <h1 id="hero-titel" class="t-hero" data-reveal>Tømrer i Birkerød&nbsp;– tag, køkkener og terrasser, lavet ordentligt</h1>
       <!-- VERIFICÉR MED KUNDEN: kun fornavnet "Tonny", indtil han har bekræftet, at efternavnet må stå på siden -->
-      <p class="t-lead mt-6 max-w-prose text-white" data-reveal style="--i:3">
-        {site.ownerFirst} møder til tiden, holder aftalen og rydder op efter sig. Derfor bliver kunderne ved med at ringe.
+      <p class="t-lead mt-6 max-w-prose text-white" data-reveal style="--i:1">
+        Kunderne ringer til {site.ownerFirst} igen og igen&nbsp;– fordi han møder til tiden, holder aftalen og rydder op efter sig.
       </p>
-      <div class="mt-8 grid gap-3 sm:flex sm:flex-wrap" data-reveal style="--i:4">
+      <div class="mt-8 grid gap-3 sm:flex sm:flex-wrap" data-reveal style="--i:2">
         <a class="btn btn-primary" href="#tilbud">Få et tilbud <ArrowRight class="btn-arrow" stroke-width={2} /></a>
         <a class="btn btn-outline" href={site.phone.href}><Phone stroke-width={2} /> Ring {site.phone.display}</a>
       </div>
-      <div class="mt-6" data-reveal style="--i:5"><RatingPill /></div>
+      <p class="mt-6" data-reveal style="--i:3"><RatingLine /></p>
     </div>
-    <div data-reveal style="--i:6"><TrustStrip /></div>
+    <div data-reveal style="--i:4"><TrustStrip /></div>
   </div>
 </section>
 

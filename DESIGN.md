@@ -4,7 +4,8 @@
 
 - **Hero:** en montage af Tonnys egne projektklip under et varmt, valnøddebrunt overlay (valgt i runde 3 frem for stillbilledet af sommerhuset). Ikke næsten-sort – det føltes for koldt og hårdt.
 - **Sektioner:** lyse i varmt papir og lys eg, med Tonnys egne projektbilleder i dagslys. Fladerne toner blødt over i hinanden – ingen hårde farveskift.
-- **Roligt og personligt (runde 2, december 2026):** ingen sektionsetiketter med orange streg, ingen nummerering, Anton i versaler **kun** i hero. Alle andre overskrifter er Barlow 600 med stort begyndelsesbogstav.
+- **Roligt og personligt (runde 2, december 2026):** ingen sektionsetiketter med orange streg, ingen nummerering. Alle overskrifter står med stort begyndelsesbogstav.
+- **Hero uden AI-look (runde 4, december 2026):** ingen Anton og ingen versaler i hero. H1 i almindelig skrift med stort begyndelsesbogstav i ca. halv størrelse, intet forhoved, knapper med almindelig tekst og bedømmelsen som én diskret linje. H1-fonten afprøves i to varianter – se "Varianter" nederst.
 - **Lettere (runde 3, december 2026):** ydelser er fire små, lige høje billedkort på én række – "Udvalgte projekter" er den store billedsektion. Anmeldelser er centreret: bedømmelse, ét stort citat, to mindre.
 - **Accent:** én klar rav, ikke mudret.
 
@@ -25,7 +26,7 @@ Alle tokens er defineret i `src/styles/global.css` under `@theme`, og den fil er
 | Token | Hex | Brug | Kontrast |
 |---|---|---|---|
 | `ink` | #2A1C12 | Valnød: hero-overlay, mørke flader (navigation ved scroll) | – |
-| `ink-2` | #3A2A1D | Valnød 2: rating-pille, flader på mørk | – |
+| `ink-2` | #3A2A1D | Valnød 2: flader på mørk | – |
 | `paper` | #F6EFE4 | Papir: lys baggrund (standard) | – |
 | `paper-2` | #EADBC4 | Lys eg: alternativ sektion, formular, placeholders | – |
 | `text` | #2B2119 | Tekst på lys | 13,8:1 paper · 11,6:1 paper-2 |
@@ -45,7 +46,7 @@ Alle tokens er defineret i `src/styles/global.css` under `@theme`, og den fil er
 - **Én accent, brugt sparsomt:**
   - primærknappen og banneret
   - 2 px-stregen før forhoveder (dekorativ, også på lys)
-  - ikoner i tillidsstriben og stjerner i rating-pillen
+  - ikoner i tillidsstriben og stjernen i hero-bedømmelsen
   - fokusring på mørk
   - Den bruges **aldrig** som overskriftsfarve eller som stor flade ud over banneret.
 - **`accent` som tekst, ikon eller fokusring på lys er forbudt** (2,1:1). Brug `accent-deep`. Som knapflade med `ink`-tekst er den fin.
@@ -57,31 +58,33 @@ Alle tokens er defineret i `src/styles/global.css` under `@theme`, og den fil er
 
 | Fontpar | Brug |
 |---|---|
-| **Anton** (400) | **Kun H1 i hero** (`.t-display`), altid VERSALER, bogstavafstand 0,005em. Smal og fed som barber-referencen. Desuden i ordmærket "TS-BYG" og tallet i hero-rating-pillen. |
-| **Barlow** (400/500/600) | Alt andet – også H2/H3, som står i 600 med stort begyndelsesbogstav og let negativ bogstavafstand. Knapper, nav-links og hero-forhovedet står i 600 VERSALER. Links (`.link-arrow`), feltlabels og footer-titler står med almindelige bogstaver. |
+| **Barlow** (400/500/600) | Alt – også H1 på forsiden (600, indtil en variant er valgt) og H2/H3, som står i 600 med stort begyndelsesbogstav og let negativ bogstavafstand. Knapper, links (`.link-arrow`), feltlabels og footer-titler står med almindelige bogstaver. Kun nav-links og "Menu" i mobilmenuen står i 600 VERSALER. |
+| **General Sans** (500) | **Variant A** (`/variant-a`): kun H1 i hero (`--font-general`). |
+| **Fraunces** (variabel, 400, optisk størrelse auto) | **Variant B** (`/variant-b`): kun H1 i hero (`--font-fraunces`). |
+| **Anton** (400) | **Kun ordmærket "TS-BYG"** i logoet. Ikke længere i hero. |
 
-Begge er Google Fonts og self-hostes via Fontsource (`@fontsource/anton`, `@fontsource/barlow`), så der er ingen opkald til Google. Kun latin-subset indlæses, og det indeholder æ, ø og å.
+- **Barlow, Anton og Fraunces** er OFL-fonte og self-hostes via Fontsource (`@fontsource/anton`, `@fontsource/barlow`, `@fontsource-variable/fraunces`), så der er ingen opkald til Google. Kun latin-subset indlæses (med æ, ø og å). Fraunces indlæses kun på `/variant-b`.
+- **General Sans** (Fontshare, ITF Free Font License) hentes fra Fontshares API og kun på `/variant-a`. Licensen tillader self-hosting på egne websites, men **forbyder at lægge fontfilen i et repository eller på andre offentligt tilgængelige servere** – og dette repo er offentligt. Vælges A, skal fonten enten self-hostes uden at ligge i git (fx hentes i build) eller blive på Fontshares API (tredjepartsopkald: besøgendes IP sendes til Fontshare – nævn det i privatlivspolitikken).
 
 | Token | 375 → 1440 px | Font | Linjehøjde | Brug |
 |---|---|---|---|---|
-| `text-display` | 46 → 100 | Anton | 1 | H1 i hero (2 faste linjer, glider op linje for linje) |
+| `text-hero` | 32 → 56 | Barlow 600 / General Sans 500 / Fraunces 400 | 1,12 | H1 i hero, stort begyndelsesbogstav (ca. halvdelen af den gamle Anton-H1). Mobil holdes på 32 px = H2 |
 | `text-phone` | 44 → 88 | Barlow 600, tabeltal | 1 | Stort telefonnummer i kontakt |
 | `text-h2` | 32 → 52 | Barlow 600 | 1,1 | Sektionsoverskrifter, stort begyndelsesbogstav |
 | `text-h3` | 22 → 28 | Barlow 600 | 1,2 | Underoverskrifter, ydelser, menu-links |
 | `text-quote` | 24 → 42 | Barlow 500 | 1,2 | Stort citat |
-| `text-stat` | 32 | Anton | 1 | Tallet i rating-pillen |
 | `text-title` | 22 | Barlow 500/600 | 1,2 | Kort-/listetitler, ydelser |
 | `text-lead` | 18 → 21 | Barlow 400 | 1,45 | Underoverskrift, intro |
 | `text-body` | 17 | Barlow 400 | 1,55 | Brødtekst |
 | `text-small` | 15 | Barlow 400/500 | 1,5 | Metadata, hjælpetekst, knaptekst |
-| `text-eyebrow` | 13 | Barlow 600 VERSALER, 0,18em | 1,3 | Kun hero-forhovedet og nav-links |
+| `text-eyebrow` | 13 | Barlow 600 VERSALER, 0,18em | 1,3 | Kun nav-links og "Menu" i mobilmenuen. Ingen forhoveder |
 
-- **Forhold H1 : brødtekst** er ca. 7 : 1 ved 1440 (barber).
-- **Linjeafstand mindst 1 i Anton:** Ø's skråstreg går 0,09em under grundlinjen, og versalerne er 0,86em høje. Under 1 rammer Ø og kommaer linjen nedenunder (fx "TØMREREN," over "RINGER").
+- **Forhold H1 : brødtekst** er ca. 3,3 : 1 ved 1440 (56 : 17). Hierarkiet bæres af størrelse og placering, ikke af versaler.
+- **H1 er en sætning, ikke et slogan:** "Tømrer i Birkerød – tag, køkkener og terrasser, lavet ordentligt". Hårdt mellemrum før tankestregen, så "–" aldrig starter en linje.
 - **Brødtekst** har maks. ca. 70 tegn pr. linje (`max-w-prose`) og maks. 3 linjer pr. afsnit på desktop.
-- **Klasser:** `.t-display` (Anton, kun hero), `.t-h2`, `.t-h3`, `.t-lead`, `.t-quote`, `.eyebrow` (kun hero, uden streg).
+- **Klasser:** `.t-hero` (H1 i hero; fonten skiftes med `.hero--general` / `.hero--fraunces` på `.hero`), `.t-h2`, `.t-h3`, `.t-lead`, `.t-quote`, `.eyebrow` (kun "Menu" i mobilmenuen).
 - **Ingen sektionsetiketter:** sektionerne starter direkte med overskriften. Ingen "— YDELSER"-forhoveder og ingen nummerering (01, 02 …) nogen steder – heller ikke i mobilmenuen.
-- **Undgå:** Inter, Roboto og Arial som overskriftsfont, tynd og elegant font (spaak) og sølvgradient i H1 (barber). H1 er ren varm hvid (`white`).
+- **Undgå:** Inter, Roboto og Arial som overskriftsfont, tynd og elegant font (spaak), sølvgradient i H1 (barber) og smal fed display-font i versaler (Anton-hero, fravalgt i runde 4). H1 er ren varm hvid (`white`).
 
 ## 3. Spacing og layout
 
@@ -136,14 +139,14 @@ Begge er Google Fonts og self-hostes via Fontsource (`@fontsource/anton`, `@font
 - **Bløde overgange:** `.tone-soft` og `.tone-soft-in` lader lys eg tone ind (og ud) over sektionens luft (`section`-afstanden) i stedet for en hård kant. Billedbåndet før footeren toner fra lys eg ind i fotoet og ud i valnød.
 - **Skillelinjer (`--rule`):** `line-light` på papir og `text` 16 % på lys eg, så stregerne kan ses på begge flader. Bruges af lister, citatkort, projektkort og kontaktlister.
 - **Breakpoints:** Tailwind-standard (`sm` 640, `md` 768, `lg` 1024, `xl` 1280) + `xs` 360. Desktop-navigation vises fra `lg`.
-- **Smalle telefoner (under `xs`, 360 px):** headerens mellemrum er 12 px i stedet for 24 px. Logoets hus er 24 px højt i stedet for 28 px, og "NORDSJÆLLAND" står med `tracking-wider`. Forhoveder bruger `tracking-wider` (0,12em) i stedet for `widest`, så "Tømrer & snedker · Birkerød" holder én linje ned til ca. 300 px. Hero-forhovedet har hårde mellemrum omkring "·", så "· Birkerød" aldrig står alene. Testet ved 317, 320, 360 og 375 px: menuknappen er inden for kanten, og der er ingen vandret scroll.
+- **Smalle telefoner (under `xs`, 360 px):** headerens mellemrum er 12 px i stedet for 24 px. Logoets hus er 24 px højt i stedet for 28 px, og "NORDSJÆLLAND" står med `tracking-wider`. `.eyebrow` bruger `tracking-wider` (0,12em) i stedet for `widest`. Testet ved 317, 320, 360 og 375 px: menuknappen er inden for kanten, og der er ingen vandret scroll.
 
 ## 4. Hjørner, kanter og skygger
 
 - **Hjørner:**
   - Knapper og felter: `radius-xs` (2 px).
   - Kort og billeder: 0.
-  - `radius-pill` bruges **kun** til rating-pillen.
+  - `radius-pill` bruges **kun** til runde prikker (radio).
 - **Kanter:**
 
 | Token | Værdi | Brug |
@@ -161,7 +164,7 @@ Begge er Google Fonts og self-hostes via Fontsource (`@fontsource/anton`, `@font
 ## 5. Komponenter
 
 ### Knapper (`.btn`)
-- **Form:** kantede, Barlow 600 VERSALER med bogstavafstand 0,06em, 52 px høje og 28 px vandret padding. `.btn-sm` er 40 px.
+- **Form:** kantede, Barlow 600 med almindelig tekst (stort begyndelsesbogstav) og uden bogstavafstand, 17 px (`text-body`), 52 px høje og 28 px vandret padding. `.btn-sm` er 40 px med 15 px tekst (`text-small`). Ingen versaler på knapper (runde 4).
 
 | Klasse | Baggrund | Udseende | Hover |
 |---|---|---|---|
@@ -173,11 +176,11 @@ Begge er Google Fonts og self-hostes via Fontsource (`@fontsource/anton`, `@font
 - **Pil:** `.btn-arrow` glider 3 px ved hover.
 - **Rækkefølge:** primær først og altid dominerende, sekundær ved siden af. En knap står altid tæt på den tekst, den hører til.
 - **Tekster:** "Få et tilbud", "Ring 25 61 11 38", "Send til Tonny". Ingen SaaS-tone ("Get started", "Book a demo").
-- **Tekstlink:** `.link-arrow` er versaler med 1,5 px understregning og pil.
+- **Tekstlink:** `.link-arrow` – se "Links" under sektionskomponenter.
 
-### Rating-pille (`.rating-pill`)
-- Stort tal i Anton (5,0 – tilladt, fordi det står i hero), fem stjerner i `accent` og "4 anmeldelser på Google".
-- Fuld radius, 1 px kant i 12 % hvid, `ink-2` 72 % og blur.
+### Bedømmelse i hero (`.rating-line`, `RatingLine.astro`)
+- Én diskret linje under knapperne: "★ 5,0 · 4 anmeldelser på Google" i `text-small`, `white-muted` (hvid ved hover). Linker til `#anmeldelser`.
+- Stjernen er én udfyldt Lucide `Star` i `accent` (ikke tegnet ★, så den ikke falder tilbage til en anden font). Ingen pille, ingen kant, ingen blur, intet stort tal (runde 4 – erstatter rating-pillen).
 - Tallene er ægte (Google Maps). Bedømmelsen står kun her i hero og gentages ikke i tillidsstriben.
 
 ### Tillidsstribe (`.trust-strip`)
@@ -247,13 +250,12 @@ Begge er Google Fonts og self-hostes via Fontsource (`@fontsource/anton`, `@font
     - Posteren zoomer meget langsomt ind: `scale` 1,00 → `zoom-scale` 1,06 over `duration-zoom` 20 s, lineært, én gang. Det er den bevægelse, mobil og tablet får.
     - `<video>` hentes og afspilles kun fra `lg` og uden reduced motion, og fader ind over posteren. Mobil, tablet og reduced motion henter aldrig videoen.
     - **Fravalgt i runde 3:** stillbilledet af sommerhuset med terrassen i trin (`assets/billeder/200000272`, udsnit 1199×800 på desktop, og `200000442` på mobil). Det gamle bløde loop fra `IMG_5658` ligger i `assets/videoer/afledt/hero-loop-midlertidig.mp4` og deployes ikke.
-  - **H1:** to faste linjer ("Tømreren du" / "ringer til igen"), hver i en maske (`.hero-line`, `overflow: hidden` med 0,08em/0,14em luft, så Ø's skråstreg ikke klippes). Glider op fra 110 % over `duration-line` 900 ms, `ease-out`, start efter `delay-line` 200 ms og `stagger-line` 140 ms mellem linjerne.
+  - **Tekstblok (runde 4):** H1 "Tømrer i Birkerød – tag, køkkener og terrasser, lavet ordentligt" (`.t-hero`, ombrydes frit) → underlinje "Kunderne ringer til Tonny igen og igen – fordi han møder til tiden, holder aftalen og rydder op efter sig." (`t-lead`, `white`) → knapper → bedømmelseslinje. Intet forhoved. Alt fader ind med `data-reveal` (forskudt med `stagger`) – ingen linje-for-linje-maske længere.
   - **Overlay (`.hero-overlay`, alt i `ink`/valnød):**
     - Mobil/tablet: flad 45 % + top 65 % → 0 (26 %) + bund 92 % → 80 % (50 %) → 0 (95 %). Teksten står over næsten hele højden, så fotoet er mørkere her.
     - Desktop: flad 10 % + top 55 % → 0 (20 %) + bund 90 % → 62 % (16 %) → 30 % (30 %) → 0 (50 %) (runde 3: tillidsstriben holder kontrasten over de lyse videoklip) + venstre i faste bredder (runde 3, mørkere): 92 % → 88 % (36rem) → 70 % (48rem) → 30 % (60rem) → 0 (74rem). Roligt og mørkt bag hele tekstblokken, lyst over motivet til højre.
   - **Hero-brødtekst:** `white` (ikke `white-muted`) for kontrast over de lyse klip.
-  - **Forhoved i hero:** fuld `white` (ikke `white-muted`) for kontrast over de lyse klip.
-  - **Kontrast målt på den lyseste pixel bag teksten** ved 1440, 1024, 768, 375 og 320 px (runde 3; fra `lg` den lyseste pixel over 11 tidspunkter i løkken, under `lg` posteren): H1 ≥ 5,8:1, brødtekst ≥ 8,0:1, forhoved ≥ 7,3:1, tillidsstribe ≥ 4,9:1, navigation ≥ 10,5:1.
+  - **Kontrast målt på den lyseste pixel bag teksten** ved 1440, 1024, 768, 375 og 320 px (runde 3; fra `lg` den lyseste pixel over 11 tidspunkter i løkken, under `lg` posteren): H1 ≥ 5,8:1, brødtekst ≥ 8,0:1, tillidsstribe ≥ 4,9:1, navigation ≥ 10,5:1. Ikke genmålt efter runde 4 – bedømmelseslinjen (`white-muted`, 15 px) skal måles, før en variant går live.
 - **Projekter og "Om Tonny":** lyse, rolige dagslysbilleder (m4) i ensartet 4:5- eller 3:2-beskæring. Der står aldrig hvid tekst direkte på lyse fotos.
 - **Kildemateriale:** kun Tonnys eget materiale (`assets/`, se `assets/oversigt.md`). Billeder lægges i `src/assets/` og optimeres af Astro til AVIF/WebP med `loading="lazy"` (undtagen hero).
 - **Video:** H.264 MP4 uden lyd og uden metadata (`-map_metadata -1`, fjerner GPS).
@@ -275,15 +277,12 @@ Begge er Google Fonts og self-hostes via Fontsource (`@fontsource/anton`, `@font
 | `reveal-distance` | 16 px | Hvor langt indhold glider op (kort = roligt) |
 | `hover-scale` | 1,03 | Billedzoom |
 | `nudge` | 3 px | Pil ved hover |
-| `duration-line` | 900 ms | Hero-H1 glider op linje for linje ved load (`ease-out`) |
-| `delay-line` | 200 ms | Før første linje starter |
-| `stagger-line` | 140 ms | Mellem linjerne |
 | `duration-zoom` | 20 s | Hero-posteren zoomer langsomt ind (lineært, én gang) |
 | `zoom-scale` | 1,06 | Slutstørrelse for hero-zoom |
 
 - **Reveal:** elementer, der står i første skærmbillede ved load (fx hele hero), animerer ind med det samme. Resten: elementer med `data-reveal` (og `style="--i:n"` for forskydning) fader ind og glider op, når de kommer i syne (IntersectionObserver). Det er kun aktivt med JS (`html.js`), så indhold aldrig er skjult uden JS.
 - **Blød scroll** til ankre via `scroll-behavior: smooth` og `scroll-padding-top` = nav-højde.
-- **`prefers-reduced-motion: reduce`:** alle transitions og animationer slås fra (`animation: none` på H1-linjerne og hero-zoomen), indhold vises straks, og hero viser kun poster-billedet (ingen video, ingen zoom).
+- **`prefers-reduced-motion: reduce`:** alle transitions og animationer slås fra (`animation: none` på hero-zoomen), indhold vises straks, og hero viser kun poster-billedet (ingen video, ingen zoom).
 
 ## 8. Undgå altid
 - Lilla/blå tech-gradienter, glødende blobs og neon-skygger.
@@ -293,3 +292,18 @@ Begge er Google Fonts og self-hostes via Fontsource (`@fontsource/anton`, `@font
 - H1 der kun er firmanavn + by. For mange elementer i hero. Lange tekstblokke.
 - Hårdkodede farver, fonte eller afstande uden for `@theme`.
   - Undtagelser, der kræver en bogstavelig værdi: `<meta name="theme-color">` og favicon/OG-filer. De bruger samme hex som `ink` (#2A1C12) og `white`.
+
+## 9. Varianter (runde 4, december 2026)
+
+Hero er rettet på alle tre sider (H1 i almindelig skrift, intet forhoved, knapper uden versaler, bedømmelse som én linje). Kun H1-fonten er forskellig, så den kan vælges på Vercel-preview:
+
+| Side | H1-font | Klasse på `.hero` | Fontkilde |
+|---|---|---|---|
+| `/` | Barlow 600 (reference, indtil der er valgt) | – | Fontsource |
+| `/variant-a` | General Sans 500 | `.hero--general` | Fontshares API (se licens under Typografi) |
+| `/variant-b` | Fraunces 400, optisk størrelse auto | `.hero--fraunces` | Fontsource (`@fontsource-variable/fraunces/opsz.css`) |
+
+- Alle tre sider bygges af `src/layouts/Home.astro` (prop `heroFont`). Fontene indlæses kun på deres egen side.
+- **Når der er valgt:** sæt `heroFont` i `src/pages/index.astro` (og flyt font-importen dertil), slet `src/pages/variant-a.astro` og `variant-b.astro` og den ubrugte font-token/-pakke, og opdatér tabellen under Typografi.
+- **Åbent spørgsmål:** H2/H3 står stadig i Barlow 600. Med General Sans står to grotesker side om side; med Fraunces er kontrasten tydelig (serif-H1, grotesk resten).
+

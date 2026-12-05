@@ -7,7 +7,7 @@ interface Props {
 const { class: className = '' } = Astro.props;
 ---
 
-<!-- Tillidsstribe (spaak). Bedømmelsen står i rating-pillen og gentages ikke her. -->
+<!-- Tillidsstribe (spaak). Bedømmelsen står i linjen over og gentages ikke her. -->
 <ul class:list={['trust-strip', className]} aria-label="Fakta om TS-byg">
   <li class="trust-strip__cell"><MapPin stroke-width={1.75} />{site.city}</li>
   <!-- VERIFICÉR MED KUNDEN: serviceområde ("hele Sjælland og Hovedstadsområdet" fra den gamle side) -->

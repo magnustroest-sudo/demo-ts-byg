@@ -4,7 +4,7 @@ import { ArrowRight, Phone, Images, ChevronDown, Check, House, Menu, CircleAlert
 import Layout from '../layouts/Layout.astro';
 import Banner from '../components/Banner.astro';
 import Header from '../components/Header.astro';
-import RatingPill from '../components/RatingPill.astro';
+import RatingLine from '../components/RatingLine.astro';
 import TrustStrip from '../components/TrustStrip.astro';
 import Stars from '../components/Stars.astro';
 import Logo from '../components/Logo.astro';
@@ -18,7 +18,7 @@ import kviste from '../assets/projekter/kviste/01.jpg';
 
 const colors = [
   { token: 'ink', use: 'Valnød: hero-overlay, mørke flader' },
-  { token: 'ink-2', use: 'Valnød 2: rating-pille, flader på mørk' },
+  { token: 'ink-2', use: 'Valnød 2: flader på mørk' },
   { token: 'paper', use: 'Papir: lys baggrund' },
   { token: 'paper-2', use: 'Lys eg: alt. sektion, formular' },
   { token: 'text', use: 'Tekst på lys' },
@@ -33,7 +33,7 @@ const colors = [
 ];
 
 const type = [
-  { token: 'text-display', size: '46 → 100 px', font: 'Anton · versaler · lh 1 · kun H1 i hero, glider op linje for linje', cls: 't-display', sample: 'Tømreren du ringer til igen' },
+  { token: 'text-hero', size: '32 → 56 px', font: 'H1 i hero · stort begyndelsesbogstav · lh 1,12 · Barlow 600 (forside), General Sans 500 (/variant-a), Fraunces 400 (/variant-b)', cls: 't-hero', sample: 'Tømrer i Birkerød – tag, køkkener og terrasser, lavet ordentligt' },
   { token: 'text-phone', size: '44 → 88 px', font: 'Barlow 600 · tabeltal', cls: 'tel-big', sample: site.phone.display },
   { token: 'text-h2', size: '32 → 52 px', font: 'Barlow 600 · stort begyndelsesbogstav · lh 1,1', cls: 't-h2', sample: 'Fra tag til terrasse' },
   { token: 'text-h3', size: '22 → 28 px', font: 'Barlow 600 · lh 1,2', cls: 't-h3', sample: 'Køkken og garderobe' },
@@ -42,7 +42,7 @@ const type = [
   { token: 'text-lead', size: '18 → 21 px', font: 'Barlow 400', cls: 't-lead', sample: 'Tonny møder til tiden, holder aftalen og rydder op efter sig.' },
   { token: 'text-body', size: '17 px', font: 'Barlow 400 · lh 1,55', cls: 'text-body', sample: 'Brødtekst holdes kort og konkret – højst tre linjer pr. afsnit på desktop, ca. 70 tegn pr. linje.' },
   { token: 'text-small', size: '15 px', font: 'Barlow 400/500', cls: 'text-small', sample: 'Hverdage 07.00–17.00 · Ravnsnæsvej 218, 3460 Birkerød' },
-  { token: 'text-eyebrow', size: '13 px', font: 'Barlow 600 · versaler · 0,18em · kun i hero', cls: 'eyebrow', sample: 'Tømrer & snedker · Birkerød' },
+  { token: 'text-eyebrow', size: '13 px', font: 'Barlow 600 · versaler · 0,18em · kun mobilmenuens "Menu" og interne etiketter', cls: 'eyebrow', sample: 'Menu' },
 ];
 
 const spacing = [
@@ -160,7 +160,7 @@ const jsonLd = undefined;
           <div class="mt-8 grid grid-cols-3 gap-4 text-small">
             <div><div class="h-20 rounded-xs border border-line-light bg-white" /><p class="mt-2 font-semibold">radius-xs · 2 px</p><p class="muted">Knapper, felter</p></div>
             <div><div class="h-20 border border-line-light bg-white" /><p class="mt-2 font-semibold">0</p><p class="muted">Kort, billeder</p></div>
-            <div><div class="h-20 rounded-pill border border-line-light bg-white" /><p class="mt-2 font-semibold">radius-pill</p><p class="muted">Kun rating-pille</p></div>
+            <div><div class="h-20 rounded-pill border border-line-light bg-white" /><p class="mt-2 font-semibold">radius-pill</p><p class="muted">Kun runde prikker (radio)</p></div>
           </div>
           <div class="mt-8 grid grid-cols-2 gap-4 text-small">
             <div class="bg-white p-6 shadow-lift"><p class="font-semibold">shadow-lift</p><p class="muted">Sparsomt: lightbox, kort ved hover</p></div>
@@ -218,24 +218,23 @@ const jsonLd = undefined;
     <section id="hero-elementer">
       <div class="wrap pt-section-sm">
         <p class="text-small font-semibold muted">Hero-elementer</p>
-        <h2 class="t-h3 mt-2">Forhoved, H1, rating-pille og tillidsstribe</h2>
-        <p class="muted text-small mt-3 max-w-prose">Preview med et af Tonnys egne billeder under det valnøddebrune overlay. Forhovedet har ingen streg, og det er den eneste versal-etiket på siden.</p>
+        <h2 class="t-h3 mt-2">H1, underlinje, knapper, bedømmelse og tillidsstribe</h2>
+        <p class="muted text-small mt-3 max-w-prose">Preview med et af Tonnys egne billeder under det valnøddebrune overlay. Ingen forhoved, ingen versaler: H1 i almindelig skrift, knapper med almindelig tekst og bedømmelsen som én diskret linje.</p>
       </div>
       <div class="relative mt-10 overflow-hidden on-dark">
         <Picture src={deck} formats={['avif', 'webp']} widths={[800, 1200, 1600]} sizes="100vw" alt="" class="absolute inset-0 h-full w-full object-cover" />
         <div class="hero-overlay" />
         <div class="wrap relative flex min-h-176 flex-col justify-end pt-24">
           <div class="max-w-hero pb-12 lg:pb-16">
-            <p class="eyebrow" data-reveal>Tømrer &amp; snedker · Birkerød</p>
-            <p class="t-display mt-4" aria-hidden="true" data-lines><span class="hero-line"><span>Tømreren du</span></span> <span class="hero-line"><span style="--i:1">ringer til igen</span></span></p>
-            <p class="t-lead mt-6 max-w-prose text-white-muted" data-reveal style="--i:2">
-              {site.ownerFirst} møder til tiden, holder aftalen og rydder op efter sig. Derfor bliver kunderne ved med at ringe.
+            <p class="t-hero" aria-hidden="true" data-reveal>Tømrer i Birkerød&nbsp;– tag, køkkener og terrasser, lavet ordentligt</p>
+            <p class="t-lead mt-6 max-w-prose text-white" data-reveal style="--i:1">
+              Kunderne ringer til {site.ownerFirst} igen og igen&nbsp;– fordi han møder til tiden, holder aftalen og rydder op efter sig.
             </p>
-            <div class="mt-8 flex flex-wrap gap-3" data-reveal style="--i:3">
+            <div class="mt-8 flex flex-wrap gap-3" data-reveal style="--i:2">
               <a class="btn btn-primary" href="#hero-elementer">Få et tilbud <ArrowRight class="btn-arrow" stroke-width={2} /></a>
               <a class="btn btn-outline" href={site.phone.href}><Phone stroke-width={2} /> Ring {site.phone.display}</a>
             </div>
-            <div class="mt-6" data-reveal style="--i:4"><RatingPill /></div>
+            <p class="mt-6" data-reveal style="--i:3"><RatingLine /></p>
           </div>
           <TrustStrip class="pb-2" />
         </div>
@@ -417,7 +416,6 @@ const jsonLd = undefined;
           <li><span class="font-semibold">duration-reveal</span> <span class="muted">1000 ms – fade + glid op (ease-soft)</span></li>
           <li><span class="font-semibold">duration-image</span> <span class="muted">700 ms – billedzoom</span></li>
           <li><span class="font-semibold">stagger</span> <span class="muted">120 ms – forskydning</span></li>
-          <li><span class="font-semibold">duration-line</span> <span class="muted">900 ms – H1 glider op linje for linje (200 ms + 140 ms pr. linje)</span></li>
           <li><span class="font-semibold">duration-zoom</span> <span class="muted">20 s – hero-posteren zoomer 1,00 → 1,06 (lineært)</span></li>
         </ul>
       </div>

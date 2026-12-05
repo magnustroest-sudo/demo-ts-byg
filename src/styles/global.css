@@ -11,7 +11,7 @@
   --color-*: initial;
   /* Palet 1 "Valnød & rav" (valgt december 2026): varm valnød i hero, lyst papir og lys eg resten af siden. */
   --color-ink: #2a1c12;          /* valnød: hero-overlay, mørke flader (16:1 med white) */
-  --color-ink-2: #3a2a1d;        /* valnød 2: flader på mørk, rating-pille */
+  --color-ink-2: #3a2a1d;        /* valnød 2: flader på mørk */
   --color-paper: #f6efe4;        /* papir: lys baggrund */
   --color-paper-2: #eadbc4;      /* lys eg: alternativ sektion, formular, placeholders */
   --color-text: #2b2119;         /* tekst på lys (13,8:1 mod paper) */
@@ -26,8 +26,11 @@
 
   /* ---------- Fonte ---------- */
   --font-*: initial;
-  --font-display: "Anton", "Arial Narrow", sans-serif-condensed, sans-serif;
+  --font-display: "Anton", "Arial Narrow", sans-serif-condensed, sans-serif;   /* kun ordmærket "TS-BYG" i logoet */
   --font-body: "Barlow", "Helvetica Neue", sans-serif;
+  /* Hero-H1: to varianter til valg (december 2026). Forsiden bruger Barlow, indtil der er valgt. */
+  --font-general: "General Sans", "Barlow", "Helvetica Neue", sans-serif;   /* variant A (/variant-a): Fontshare */
+  --font-fraunces: "Fraunces Variable", Georgia, serif;                      /* variant B (/variant-b): Fontsource */
 
   --font-weight-*: initial;
   --font-weight-normal: 400;
@@ -36,17 +39,17 @@
 
   /* ---------- Typeskala (375 → 1440 px) ---------- */
   --text-*: initial;
-  --text-display: clamp(2.875rem, 1.5rem + 5.6vw, 6.25rem);     /* H1: 46 → 100 px */
-  --text-display--line-height: 1;     /* Ø's skråstreg (0,09em) og komma går under grundlinjen – under 1 rammer de linjen nedenunder */
-  /* Overskrifter uden for hero: Barlow 600, stort begyndelsesbogstav (ikke Anton, ikke versaler) */
+  /* H1 i hero: almindelig skrift med stort begyndelsesbogstav, ca. halvdelen af den gamle Anton-H1 (46 → 100 px).
+     Mobil holdes på 32 px (= H2), så H1 aldrig bliver mindre end sektionsoverskrifterne. */
+  --text-hero: clamp(2rem, 1.47rem + 2.25vw, 3.5rem);           /* 32 → 56 px */
+  --text-hero--line-height: 1.12;
+  /* Overskrifter: Barlow 600, stort begyndelsesbogstav (ingen versaler) */
   --text-h2: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);              /* 32 → 52 px */
   --text-h2--line-height: 1.1;
   --text-h3: clamp(1.375rem, 1.2rem + 0.75vw, 1.75rem);         /* 22 → 28 px */
   --text-h3--line-height: 1.2;
   --text-phone: clamp(2.75rem, 1.6rem + 5vw, 5.5rem);           /* stort telefonnummer i kontakt: 44 → 88 px */
   --text-phone--line-height: 1;
-  --text-stat: 2rem;                                             /* rating-tal: 32 px */
-  --text-stat--line-height: 1;
   --text-quote: clamp(1.5rem, 1.1rem + 1.9vw, 2.625rem);        /* stort citat: 24 → 42 px */
   --text-quote--line-height: 1.2;
   --text-title: 1.375rem;                                        /* kort-/listetitel: 22 px */
@@ -63,7 +66,7 @@
   --tracking-*: initial;
   --tracking-tight: -0.01em;
   --tracking-normal: 0em;
-  --tracking-display: 0.005em;
+  --tracking-display: 0.005em;   /* kun ordmærket i logoet */
   --tracking-wide: 0.06em;
   --tracking-wider: 0.12em;
   --tracking-widest: 0.18em;
@@ -104,7 +107,7 @@
   /* ---------- Hjørner (kantet design) ---------- */
   --radius-*: initial;
   --radius-xs: 2px;             /* knapper, felter */
-  --radius-pill: 9999px;        /* kun rating-pille */
+  --radius-pill: 9999px;        /* kun runde prikker (radio) */
 
   /* ---------- Skygger (sparsomt) ---------- */
   --shadow-*: initial;
@@ -125,9 +128,6 @@
   --reveal-distance: 1rem;      /* hvor langt indhold glider op (kort = roligt) */
   --hover-scale: 1.03;          /* billedzoom ved hover */
   --nudge: 3px;                 /* pil glider ved hover */
-  --duration-line: 900ms;       /* hero-overskriften glider op linje for linje ved load */
-  --delay-line: 200ms;          /* før første linje starter */
-  --stagger-line: 140ms;        /* mellem linjerne */
   --duration-zoom: 20s;         /* hero-posteren zoomer meget langsomt ind */
   --zoom-scale: 1.06;           /* 1,00 → 1,06 */
 
@@ -137,7 +137,6 @@
   --focus-width: 2px;
   --focus-offset: 3px;
   --blur-glass: 14px;           /* nav ved scroll */
-  --blur-pill: 10px;            /* rating-pille */
   --blur-backdrop: 4px;         /* baggrund bag mobilmenu */
   --stripe-gap: 14px;           /* stribemønster i placeholders */
 
@@ -169,7 +168,7 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-  /* Overskrifter: Barlow 600 med stort begyndelsesbogstav. Anton i versaler kun i hero (.t-display). */
+  /* Overskrifter: Barlow 600 med stort begyndelsesbogstav. Ingen versaler – heller ikke i hero. */
   h1, h2, h3 {
     font-family: var(--font-body);
     font-weight: var(--font-weight-semibold);
@@ -219,14 +218,17 @@
   .tone-soft, .tone-soft-in { --rule: color-mix(in srgb, var(--color-text) 16%, transparent); }
 
   /* ---------- Typografi ---------- */
-  .t-display {
-    font-family: var(--font-display);
-    font-weight: var(--font-weight-normal);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-display);
-    font-size: var(--text-display);
-    line-height: var(--leading-display);
+  /* H1 i hero. Fonten skiftes med .hero--general (variant A) og .hero--fraunces (variant B); standard er Barlow 600. */
+  .t-hero {
+    font-family: var(--hero-font, var(--font-body));
+    font-weight: var(--hero-weight, var(--font-weight-semibold));
+    font-size: var(--text-hero);
+    line-height: var(--text-hero--line-height);
+    letter-spacing: var(--hero-tracking, var(--tracking-tight));
+    font-optical-sizing: auto;
   }
+  .hero--general { --hero-font: var(--font-general); --hero-weight: var(--font-weight-medium); }
+  .hero--fraunces { --hero-font: var(--font-fraunces); --hero-weight: var(--font-weight-normal); --hero-tracking: var(--tracking-normal); }
   .t-h2 { font-size: var(--text-h2); line-height: var(--text-h2--line-height); }
   .t-h3 { font-size: var(--text-h3); line-height: var(--text-h3--line-height); }
   .t-lead { font-size: var(--text-lead); line-height: var(--text-lead--line-height); }
@@ -250,8 +252,6 @@
     color: var(--color-text-muted);
   }
   .on-dark .eyebrow { color: var(--color-white-muted); }
-  .hero .eyebrow { color: var(--color-white); } /* over foto: fuld varm hvid for kontrast */
-  /* Under 360 px: lidt tættere bogstaver, så "Tømrer & snedker · Birkerød" holder én linje ned til ~300 px */
   @media (width < 22.5rem) { .eyebrow { letter-spacing: var(--tracking-wider); } }
   .muted { color: var(--color-text-muted); }
   .on-dark .muted { color: var(--color-white-muted); }
@@ -268,10 +268,8 @@
     border-radius: var(--radius-xs);
     font-family: var(--font-body);
     font-weight: var(--font-weight-semibold);
-    font-size: var(--text-small);
+    font-size: var(--text-body);
     line-height: 1;
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
     white-space: nowrap;
     cursor: pointer;
     transition:
@@ -284,8 +282,7 @@
   .btn-sm {
     min-height: var(--spacing-control-sm);
     padding-inline: calc(var(--spacing) * 4.5);
-    font-size: var(--text-eyebrow);
-    letter-spacing: var(--tracking-wider);
+    font-size: var(--text-small);
   }
   .btn-block { width: 100%; }
 
@@ -326,30 +323,18 @@
   .link-arrow svg { width: 1em; height: 1em; transition: transform var(--duration-base) var(--ease-out); }
   .link-arrow:is(:hover, .is-hover) svg { transform: translateX(var(--nudge)); }
 
-  /* ---------- Rating-pille (barber) ---------- */
-  .rating-pill {
+  /* ---------- Bedømmelse i hero: én diskret linje ---------- */
+  .rating-line {
     display: inline-flex;
     align-items: center;
-    gap: calc(var(--spacing) * 3.5);
-    padding: calc(var(--spacing) * 2) calc(var(--spacing) * 6) calc(var(--spacing) * 2) calc(var(--spacing) * 5);
-    border: var(--border-hair) solid color-mix(in srgb, var(--color-white) 12%, transparent);
-    border-radius: var(--radius-pill);
-    background: color-mix(in srgb, var(--color-ink-2) 72%, transparent);
-    backdrop-filter: blur(var(--blur-pill));
-    -webkit-backdrop-filter: blur(var(--blur-pill));
-    color: var(--color-white);
-    transition: border-color var(--duration-base) var(--ease-out);
-  }
-  .rating-pill:is(:hover, .is-hover) { border-color: color-mix(in srgb, var(--color-white) 30%, transparent); }
-  .rating-pill__num { font-family: var(--font-display); font-size: var(--text-stat); line-height: var(--text-stat--line-height); }
-  .rating-pill__stars { display: flex; gap: calc(var(--spacing) * 0.5); color: var(--color-accent); }
-  .rating-pill__stars svg { width: 0.875rem; height: 0.875rem; fill: currentColor; }
-  .rating-pill__text {
-    font-size: var(--text-eyebrow);
-    line-height: var(--text-eyebrow--line-height);
+    gap: calc(var(--spacing) * 2);
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
     color: var(--color-white-muted);
-    margin-top: calc(var(--spacing) * 0.75);
+    transition: color var(--duration-fast) var(--ease-out);
   }
+  .rating-line:is(:hover, .is-hover) { color: var(--color-white); }
+  .rating-line svg { width: 1em; height: 1em; flex: none; color: var(--color-accent); fill: currentColor; }
 
   /* ---------- Tillidsstribe (spaak) ---------- */
   .trust-strip {
@@ -870,10 +855,6 @@
   .hero__img { transform-origin: 50% 60%; animation: hero-zoom var(--duration-zoom) linear both; }
   @keyframes hero-zoom { from { scale: 1; } to { scale: var(--zoom-scale); } }
 
-  /* H1 glider op linje for linje ved load. Luft over/under i masken, så Ø's skråstreg ikke klippes. */
-  .hero-line { display: block; overflow: hidden; padding-block: 0.08em 0.14em; margin-block: -0.08em -0.14em; }
-  .hero-line > span { display: block; animation: hero-line-up var(--duration-line) var(--ease-out) both; animation-delay: calc(var(--delay-line) + var(--i, 0) * var(--stagger-line)); }
-  @keyframes hero-line-up { from { translate: 0 110%; } to { translate: 0 0; } }
   .hero__inner {
     position: relative;
     display: flex;
@@ -954,7 +935,7 @@
   }
   .js [data-reveal] { opacity: 1; translate: 0 0; }
   .menu-panel__link { opacity: 1; translate: 0 0; }
-  .hero-line > span, .hero__img { animation: none !important; translate: none; scale: none; }
+  .hero__img { animation: none !important; scale: none; }
 }
 
 /* Tvungne tilstande – kun til /design-system */

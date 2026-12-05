@@ -1,0 +1,13 @@
+---
+// Variant A: H1 i General Sans 500 (Fontshare). Kun til sammenligning på preview – noindex som resten af demoen.
+// Fonten hentes fra Fontshares API: licensen (ITF FFL) forbyder at lægge fontfilen i et offentligt repository.
+import Home from '../layouts/Home.astro';
+---
+
+<Home heroFont="general">
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@500&display=swap" />
+  </Fragment>
+</Home>

@@ -42,6 +42,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <meta name="twitter:card" content="summary_large_image" />
 
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <slot name="head" />
 
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
