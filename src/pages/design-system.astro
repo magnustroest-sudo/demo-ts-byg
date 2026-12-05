@@ -1,0 +1,465 @@
+---
+import { Picture } from 'astro:assets';
+import { ArrowRight, Phone, Images, ChevronDown, Check, House, Menu, CircleAlert } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import Banner from '../components/Banner.astro';
+import Header from '../components/Header.astro';
+import RatingPill from '../components/RatingPill.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import Stars from '../components/Stars.astro';
+import Logo from '../components/Logo.astro';
+import { site, reviews } from '../data/site';
+
+import deck from '../assets/projekter/trin/02.jpg';
+import reol from '../assets/projekter/reol/01.jpg';
+import koekken from '../assets/projekter/koekken/01.jpg';
+import soe from '../assets/projekter/soe/01.jpg';
+import kviste from '../assets/projekter/kviste/01.jpg';
+
+const colors = [
+  { token: 'ink', use: 'Valnød: hero-overlay, mørke flader' },
+  { token: 'ink-2', use: 'Valnød 2: rating-pille, flader på mørk' },
+  { token: 'paper', use: 'Papir: lys baggrund' },
+  { token: 'paper-2', use: 'Lys eg: alt. sektion, formular' },
+  { token: 'text', use: 'Tekst på lys' },
+  { token: 'text-muted', use: 'Sekundær tekst på lys' },
+  { token: 'white', use: 'Varm hvid: tekst på mørk, felter' },
+  { token: 'white-muted', use: 'Sekundær tekst på mørk' },
+  { token: 'line-dark', use: 'Kanter på mørk' },
+  { token: 'line-light', use: 'Kanter på lys' },
+  { token: 'accent', use: 'Rav: primærknap, banner, markører' },
+  { token: 'accent-deep', use: 'Rav som tekst og fokus på lys' },
+  { token: 'error', use: 'Fejlbesked (kun på lys)' },
+];
+
+const type = [
+  { token: 'text-display', size: '46 → 100 px', font: 'Anton · versaler · lh 1 · kun H1 i hero, glider op linje for linje', cls: 't-display', sample: 'Tømreren du ringer til igen' },
+  { token: 'text-phone', size: '44 → 88 px', font: 'Barlow 600 · tabeltal', cls: 'tel-big', sample: site.phone.display },
+  { token: 'text-h2', size: '32 → 52 px', font: 'Barlow 600 · stort begyndelsesbogstav · lh 1,1', cls: 't-h2', sample: 'Fra tag til terrasse' },
+  { token: 'text-h3', size: '22 → 28 px', font: 'Barlow 600 · lh 1,2', cls: 't-h3', sample: 'Køkken og garderobe' },
+  { token: 'text-quote', size: '24 → 42 px', font: 'Barlow 500', cls: 't-quote', sample: '“Tonny er ekstremt punktlig, holder sine aftaler …”' },
+  { token: 'text-title', size: '22 px', font: 'Barlow 600', cls: 'text-title font-semibold', sample: 'Køkken og garderobe' },
+  { token: 'text-lead', size: '18 → 21 px', font: 'Barlow 400', cls: 't-lead', sample: 'Tonny møder til tiden, holder aftalen og rydder op efter sig.' },
+  { token: 'text-body', size: '17 px', font: 'Barlow 400 · lh 1,55', cls: 'text-body', sample: 'Brødtekst holdes kort og konkret – højst tre linjer pr. afsnit på desktop, ca. 70 tegn pr. linje.' },
+  { token: 'text-small', size: '15 px', font: 'Barlow 400/500', cls: 'text-small', sample: 'Hverdage 07.00–17.00 · Ravnsnæsvej 218, 3460 Birkerød' },
+  { token: 'text-eyebrow', size: '13 px', font: 'Barlow 600 · versaler · 0,18em · kun i hero', cls: 'eyebrow', sample: 'Tømrer & snedker · Birkerød' },
+];
+
+const spacing = [
+  { token: 'spacing (enhed)', value: '4 px', w: 'w-1' },
+  { token: '× 2', value: '8 px', w: 'w-2' },
+  { token: '× 4', value: '16 px', w: 'w-4' },
+  { token: '× 6', value: '24 px', w: 'w-6' },
+  { token: '× 8', value: '32 px', w: 'w-8' },
+  { token: '× 12', value: '48 px', w: 'w-12' },
+  { token: '× 16', value: '64 px', w: 'w-16' },
+  { token: '× 24', value: '96 px', w: 'w-24' },
+  { token: 'gutter', value: '16 → 44 px', w: 'w-gutter' },
+  { token: 'section-sm', value: '64 → 96 px', w: 'w-section-sm' },
+  { token: 'section', value: '72 → 112 px', w: 'w-section' },
+];
+
+const jsonLd = undefined;
+---
+
+<Layout
+  title="Designsystem – TS-byg Nordsjælland (intern)"
+  description="Internt designsystem for demo-hjemmesiden til TS-byg Nordsjælland."
+  jsonLd={jsonLd}
+>
+  <Banner />
+  <Header mode="solid" base="/" />
+
+  <main id="indhold">
+    <!-- Intro -->
+    <section class="on-dark section-sm">
+      <div class="wrap">
+        <p class="text-small font-semibold muted" data-reveal>Internt · designsystem</p>
+        <h1 class="t-h2 mt-6 max-w-narrow" data-reveal style="--i:1">Valnød & rav</h1>
+        <p class="t-lead muted mt-6 max-w-prose" data-reveal style="--i:2">
+          Robust, rolig og varm. Hero med Tonnys eget foto under et valnøddebrunt overlay, resten af siden i lyst papir og lys eg med bløde overgange, og én klar rav-accent.
+          Anton i versaler kun i hero – alle andre overskrifter i Barlow med stort begyndelsesbogstav.
+          Alle tokens bor i <code>src/styles/global.css</code> (<code>@theme</code>) – regler i <code>DESIGN.md</code>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Palet -->
+    <section class="section-sm" id="palet">
+      <div class="wrap">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p class="text-small font-semibold muted">Farver</p>
+            <h2 class="t-h3 mt-2">Palet</h2>
+          </div>
+          <p class="muted text-small max-w-prose">
+            Hvid og sort er brand (logo, varevogn, T-shirt): hvid er blevet varm hvid, og sort er blevet valnød.
+            Rav er kun knapflade, banner og markør – aldrig tekst på lys. Den gamle sides brune #B38865 er en Webnode-skabelonfarve og bruges ikke.
+          </p>
+        </div>
+        <ul class="mt-10 grid grid-cols-2 border-l border-t border-line-light sm:grid-cols-3 lg:grid-cols-4">
+          {colors.map((c) => (
+            <li class="border-r border-b border-line-light bg-paper">
+              <div class={`h-24 border-b border-line-light bg-${c.token}`} />
+              <div class="p-4">
+                <p class="font-semibold">{c.token}</p>
+                <p class="text-small muted" data-hex={`--color-${c.token}`}>—</p>
+                <p class="text-small mt-2">{c.use}</p>
+                <p class="text-eyebrow muted mt-2" data-contrast={`--color-${c.token}`} />
+              </div>
+            </li>
+          ))}
+        </ul>
+        <!-- Sikrer at Tailwind genererer bg-klasserne ovenfor -->
+        <span class="hidden bg-ink bg-ink-2 bg-paper bg-paper-2 bg-text bg-text-muted bg-white bg-white-muted bg-line-dark bg-line-light bg-accent bg-accent-deep bg-error" />
+      </div>
+    </section>
+
+    <!-- Typografi -->
+    <section class="section-sm on-paper-2" id="typografi">
+      <div class="wrap">
+        <p class="text-small font-semibold muted">Typografi</p>
+        <h2 class="t-h3 mt-2">Anton + Barlow</h2>
+        <p class="muted text-small mt-3 max-w-prose">Anton kun til H1 i hero (versaler). Barlow 400/500/600 til alt andet – også overskrifter, med stort begyndelsesbogstav. Begge fra Google Fonts, self-hostet via Fontsource – ingen opkald til Google.</p>
+        <div class="mt-10 divide-y divide-line-light border-y border-line-light">
+          {type.map((t) => (
+            <div class="grid gap-3 py-7 lg:grid-cols-12 lg:gap-8">
+              <div class="lg:col-span-3">
+                <p class="font-semibold">{t.token}</p>
+                <p class="text-small muted">{t.size}</p>
+                <p class="text-small muted">{t.font}</p>
+              </div>
+              <div class="lg:col-span-9">
+                <p class={t.cls}>{t.sample}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Spacing, hjørner, kanter -->
+    <section class="section-sm" id="spacing">
+      <div class="wrap grid gap-12 lg:grid-cols-2">
+        <div>
+          <p class="text-small font-semibold muted">Spacing</p>
+          <h2 class="t-h3 mt-2">4 px-grid</h2>
+          <ul class="mt-8 grid gap-3">
+            {spacing.map((s) => (
+              <li class="flex items-center gap-4 text-small">
+                <span class="w-32 flex-none font-semibold">{s.token}</span>
+                <span class={`block h-3 bg-accent-deep ${s.w}`} />
+                <span class="muted ml-auto">{s.value}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p class="text-small font-semibold muted">Hjørner og kanter</p>
+          <h2 class="t-h3 mt-2">Kantet</h2>
+          <div class="mt-8 grid grid-cols-3 gap-4 text-small">
+            <div><div class="h-20 rounded-xs border border-line-light bg-white" /><p class="mt-2 font-semibold">radius-xs · 2 px</p><p class="muted">Knapper, felter</p></div>
+            <div><div class="h-20 border border-line-light bg-white" /><p class="mt-2 font-semibold">0</p><p class="muted">Kort, billeder</p></div>
+            <div><div class="h-20 rounded-pill border border-line-light bg-white" /><p class="mt-2 font-semibold">radius-pill</p><p class="muted">Kun rating-pille</p></div>
+          </div>
+          <div class="mt-8 grid grid-cols-2 gap-4 text-small">
+            <div class="bg-white p-6 shadow-lift"><p class="font-semibold">shadow-lift</p><p class="muted">Sparsomt: lightbox, kort ved hover</p></div>
+            <div class="bg-paper p-6 shadow-panel"><p class="font-semibold">shadow-panel</p><p class="muted">Mobilmenu</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Knapper -->
+    <section class="section-sm on-paper-2" id="knapper">
+      <div class="wrap">
+        <p class="text-small font-semibold muted">Knapper</p>
+        <h2 class="t-h3 mt-2">Kantede, versaler</h2>
+        <p class="muted text-small mt-3 max-w-prose">Den udfyldte primærknap dominerer altid – kun én tydelig handling ad gangen. Hover: 160 ms ease-out, pilen glider 3 px.</p>
+
+        <div class="on-dark mt-10 grid gap-8 p-8 lg:p-12">
+          {['Normal', 'Hover', 'Fokus'].map((state) => {
+            const s = state === 'Hover' ? 'is-hover' : state === 'Fokus' ? 'is-focus' : '';
+            return (
+              <div class="grid items-center gap-4 lg:grid-cols-12">
+                <p class="eyebrow lg:col-span-2">{state}</p>
+                <div class="flex flex-wrap items-center gap-3 lg:col-span-10">
+                  <a href="#knapper" class:list={['btn btn-primary', s]}>Få et tilbud <ArrowRight class="btn-arrow" stroke-width={2} /></a>
+                  <a href="#knapper" class:list={['btn btn-outline', s]}><Phone stroke-width={2} /> Ring {site.phone.display}</a>
+                  <a href="#knapper" class:list={['btn btn-sm btn-outline', s]}><Phone stroke-width={2} /> Ring</a>
+                  <a href="#knapper" class:list={['btn btn-sm btn-primary', s]}>Få tilbud</a>
+                  <span class:list={['icon-btn', s]}><Menu stroke-width={2} /></span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div class="mt-4 grid gap-8 border border-line-light bg-paper p-8 lg:p-12">
+          {['Normal', 'Hover', 'Fokus'].map((state) => {
+            const s = state === 'Hover' ? 'is-hover' : state === 'Fokus' ? 'is-focus on-light' : '';
+            return (
+              <div class="grid items-center gap-4 lg:grid-cols-12">
+                <p class="eyebrow lg:col-span-2">{state}</p>
+                <div class="flex flex-wrap items-center gap-5 lg:col-span-10">
+                  <a href="#knapper" class:list={['btn btn-primary', s]}>Få et tilbud <ArrowRight class="btn-arrow" stroke-width={2} /></a>
+                  <a href="#knapper" class:list={['btn btn-dark', s]}>Se alle projekter</a>
+                  <a href="#knapper" class:list={['btn btn-outline-dark', s]}>Send en forespørgsel</a>
+                  <a href="#knapper" class:list={['link-arrow', s]}>Læs anmeldelserne <ArrowRight stroke-width={2} /></a>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero-elementer -->
+    <section id="hero-elementer">
+      <div class="wrap pt-section-sm">
+        <p class="text-small font-semibold muted">Hero-elementer</p>
+        <h2 class="t-h3 mt-2">Forhoved, H1, rating-pille og tillidsstribe</h2>
+        <p class="muted text-small mt-3 max-w-prose">Preview med et af Tonnys egne billeder under det valnøddebrune overlay. Forhovedet har ingen streg, og det er den eneste versal-etiket på siden.</p>
+      </div>
+      <div class="relative mt-10 overflow-hidden on-dark">
+        <Picture src={deck} formats={['avif', 'webp']} widths={[800, 1200, 1600]} sizes="100vw" alt="" class="absolute inset-0 h-full w-full object-cover" />
+        <div class="hero-overlay" />
+        <div class="wrap relative flex min-h-176 flex-col justify-end pt-24">
+          <div class="max-w-hero pb-12 lg:pb-16">
+            <p class="eyebrow" data-reveal>Tømrer &amp; snedker · Birkerød</p>
+            <p class="t-display mt-4" aria-hidden="true" data-lines><span class="hero-line"><span>Tømreren du</span></span> <span class="hero-line"><span style="--i:1">ringer til igen</span></span></p>
+            <p class="t-lead mt-6 max-w-prose text-white-muted" data-reveal style="--i:2">
+              {site.ownerFirst} møder til tiden, holder aftalen og rydder op efter sig. Derfor bliver kunderne ved med at ringe.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3" data-reveal style="--i:3">
+              <a class="btn btn-primary" href="#hero-elementer">Få et tilbud <ArrowRight class="btn-arrow" stroke-width={2} /></a>
+              <a class="btn btn-outline" href={site.phone.href}><Phone stroke-width={2} /> Ring {site.phone.display}</a>
+            </div>
+            <div class="mt-6" data-reveal style="--i:4"><RatingPill /></div>
+          </div>
+          <TrustStrip class="pb-2" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation -->
+    <section class="section-sm on-paper-2" id="navigation">
+      <div class="wrap">
+        <p class="text-small font-semibold muted">Navigation og banner</p>
+        <h2 class="t-h3 mt-2">Sticky, blur ved scroll</h2>
+        <p class="muted text-small mt-3 max-w-prose">
+          Banner (m4) øverst med klikbart nummer. Navigationen ligger gennemsigtigt over hero og får mørk baggrund med blur, når man scroller (se toppen af denne side).
+          På mobil: logo, ring-ikon og burger → panel fra højre, links glider ind én ad gangen.
+        </p>
+        <div class="mt-10 grid gap-6 lg:grid-cols-2">
+          <div class="on-dark p-6">
+            <p class="eyebrow mb-5">Logo (genskabt som SVG – DEMO)</p>
+            <div class="flex flex-wrap items-center gap-10">
+              <Logo />
+              <Logo variant="mark" />
+            </div>
+          </div>
+          <div class="on-dark flex flex-col justify-between gap-6 p-6">
+            <p class="eyebrow">Mobilmenu</p>
+            <button type="button" class="btn btn-primary self-start" data-menu-open aria-controls="mobilmenu" aria-expanded="false">
+              <Menu stroke-width={2} /> Åbn mobilmenuen
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kort -->
+    <section class="section-sm" id="kort">
+      <div class="wrap">
+        <p class="text-small font-semibold muted">Kort og lister</p>
+        <h2 class="t-h3 mt-2">Billedet bærer – ingen ikon-kort</h2>
+        <div class="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            { img: reol, title: 'Indbygget reol', n: 2, alt: 'Hvid indbygget reol med skabe og lys i en stue' },
+            { img: koekken, title: 'Køkken med ø', n: 4, alt: 'Lyst køkken med køkkenø og to barstole' },
+            { img: soe, title: 'Terrasse ved søen', n: 3, alt: 'Terrasse i træ på en skrænt ned mod en sø' },
+          ].map((p, i) => (
+            <a href="#kort" class:list={['project-card', i === 0 && 'is-hover']} data-reveal style={`--i:${i}`}>
+              <div class="project-card__media">
+                <Picture src={p.img} formats={['avif', 'webp']} widths={[480, 800]} sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 100vw" alt={p.alt} loading="lazy" />
+              </div>
+              <div class="project-card__body">
+                <span class="project-card__title">{p.title}</span>
+                <!-- DEMO: by mangler -->
+                <span class="project-card__meta"><span>Nordsjælland</span> · <span class="project-card__count"><Images stroke-width={1.75} />{p.n}</span></span>
+              </div>
+            </a>
+          ))}
+        </div>
+        <p class="text-small muted mt-4">Første kort vises i hover-tilstand (billedet zoomer til 1,03 over 700 ms).</p>
+
+        <div class="mt-16 grid gap-12 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <p class="eyebrow mb-6">Citat</p>
+            <figure class="quote-card">
+              <blockquote class="quote-card__text">“{reviews[1].text}”</blockquote>
+              <figcaption class="quote-card__who">
+                <Stars class="quote-stars" />
+                <span class="font-semibold">{reviews[1].name}</span>
+                <span class="text-small muted">via Google</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="lg:col-span-4">
+            <p class="eyebrow mb-6">Ydelseskort (fire på én række)</p>
+            <article class="service max-w-72">
+              <div class="img-frame service__media">
+                <Picture src={kviste} formats={['avif', 'webp']} widths={[320, 480]} sizes="18rem" alt="To nye kviste i et rødt tegltag" loading="lazy" />
+              </div>
+              <h3 class="service__title">Tag og kviste</h3>
+              <p class="service__text">Nyt tag, kviste og ovenlys – i tegl og skifer.</p>
+            </article>
+          </div>
+          <div class="lg:col-span-3">
+            <p class="eyebrow mb-6">Placeholder (DEMO)</p>
+            <!-- DEMO: portræt af Tonny mangler -->
+            <div class="ph-media aspect-portrait">
+              <div class="grid justify-items-center gap-3">
+                <House stroke-width={1.25} />
+                <span class="ph-media__label">[Portræt af Tonny]</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formular -->
+    <section class="section-sm on-paper-2" id="formular">
+      <div class="wrap grid gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <p class="text-small font-semibold muted">Formular</p>
+          <h2 class="t-h3 mt-2">Felter på lys eg</h2>
+          <p class="muted text-small mt-3">Kort formular: navn, telefon og hvad det drejer sig om. Telefonnummeret står stort ved siden af som det vigtigste. Kantede felter i varm hvid, 52 px høje. Fokus: rav-kant + ring. Fejl: dobbelt rød kant, ikon og tekst under feltet.</p>
+          <a class="tel-big mt-8" href={site.phone.href}>{site.phone.display}</a>
+        </div>
+        <form class="grid gap-6 sm:grid-cols-2 lg:col-span-8" novalidate onsubmit="return false">
+          <div class="field">
+            <label class="field__label" for="ds-navn">Navn <span class="req">*</span></label>
+            <input class="field__control is-hover" id="ds-navn" name="navn" autocomplete="name" />
+            <p class="field__hint">Hover-tilstand</p>
+          </div>
+          <div class="field is-invalid">
+            <label class="field__label" for="ds-tlf">Telefon <span class="req">*</span></label>
+            <input class="field__control" id="ds-tlf" name="telefon" type="tel" value="25 61" aria-invalid="true" aria-describedby="ds-tlf-fejl" />
+            <p class="field__error" id="ds-tlf-fejl"><CircleAlert stroke-width={2} /> Skriv et telefonnummer på 8 cifre.</p>
+          </div>
+          <div class="field sm:col-span-2">
+            <label class="field__label" for="ds-besked">Hvad drejer det sig om?</label>
+            <textarea class="field__control" id="ds-besked" name="besked" rows="4" placeholder="Fx ny terrasse på ca. 30 m², gerne i foråret."></textarea>
+          </div>
+          <div class="flex flex-wrap items-center gap-5 sm:col-span-2">
+            <button type="button" class="btn btn-primary" data-demo-thanks>Send til Tonny <ArrowRight class="btn-arrow" stroke-width={2} /></button>
+            <p class="text-small muted">Felter med * skal udfyldes.</p>
+          </div>
+          <div class="hidden items-start gap-4 border border-line-light bg-white p-6 sm:col-span-2" data-thanks role="status">
+            <span class="grid size-10 flex-none place-items-center bg-accent text-ink"><Check stroke-width={2.5} /></span>
+            <div>
+              <p class="text-title font-semibold">Tak – Tonny har fået din besked</p>
+              <p class="text-small muted mt-1">Demo: formularen sender ikke noget endnu.</p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Sektionseksempel -->
+    <section class="section" id="sektion">
+      <div class="wrap">
+        <p class="text-small font-semibold muted mb-10">Sektionseksempel</p>
+        <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-7">
+            <h2 class="t-h2" data-reveal>Fra tag til terrasse</h2>
+            <p class="t-lead muted mt-5 max-w-prose" data-reveal style="--i:1">Tømrer- og snedkerarbejde, inde og ude.</p>
+            <p class="services-more" data-reveal style="--i:2">
+              Tonny laver også vinduer og døre, byg og anlæg, maler- og spartelarbejde, nedrivning, træfældning og totalentreprise.
+              <a class="link-arrow" href="#sektion">Spørg om din opgave <ArrowRight stroke-width={2} /></a>
+            </p>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="project-card__media h-full max-h-160" data-reveal style="--i:2">
+              <Picture src={kviste} formats={['avif', 'webp']} widths={[600, 900]} sizes="(min-width: 64rem) 38vw, 100vw" alt="To nye kviste i et rødt tegltag over en blomsterhave" loading="lazy" class="h-full w-full object-cover" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bevægelse -->
+    <section class="section-sm on-paper-2" id="bevaegelse">
+      <div class="wrap">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p class="text-small font-semibold muted">Bevægelse</p>
+            <h2 class="t-h3 mt-2">Fade + glid op</h2>
+            <p class="muted text-small mt-3 max-w-prose">1000 ms, blød ease-out <code>cubic-bezier(.33,1,.68,1)</code>, 16 px op, forskudt 120 ms. Slås helt fra ved <code>prefers-reduced-motion</code>.</p>
+          </div>
+          <button type="button" class="btn btn-dark" data-replay>Afspil igen <ArrowRight class="btn-arrow" stroke-width={2} /></button>
+        </div>
+        <div class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4" data-replay-group>
+          {['Forhoved', 'Overskrift', 'Tekst', 'Knapper'].map((l, i) => (
+            <div class="bg-paper p-6" data-reveal style={`--i:${i}`}>
+              <p class="text-title font-semibold">{l}</p>
+              <p class="text-small muted">delay {i * 120} ms</p>
+            </div>
+          ))}
+        </div>
+        <ul class="mt-10 grid gap-2 text-small sm:grid-cols-2 lg:grid-cols-3">
+          <li><span class="font-semibold">duration-fast</span> <span class="muted">160 ms – hover på knapper/links</span></li>
+          <li><span class="font-semibold">duration-base</span> <span class="muted">240 ms – nav-baggrund, kanter</span></li>
+          <li><span class="font-semibold">duration-panel</span> <span class="muted">420 ms – mobilmenu</span></li>
+          <li><span class="font-semibold">duration-reveal</span> <span class="muted">1000 ms – fade + glid op (ease-soft)</span></li>
+          <li><span class="font-semibold">duration-image</span> <span class="muted">700 ms – billedzoom</span></li>
+          <li><span class="font-semibold">stagger</span> <span class="muted">120 ms – forskydning</span></li>
+          <li><span class="font-semibold">duration-line</span> <span class="muted">900 ms – H1 glider op linje for linje (200 ms + 140 ms pr. linje)</span></li>
+          <li><span class="font-semibold">duration-zoom</span> <span class="muted">20 s – hero-posteren zoomer 1,00 → 1,06 (lineært)</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="on-dark py-10">
+    <div class="wrap flex flex-wrap items-center justify-between gap-4 text-small text-white-muted">
+      <span>Intern side – ikke linket fra navigationen. noindex.</span>
+      <a class="link-arrow text-white" href="/">Til forsiden <ArrowRight stroke-width={2} /></a>
+    </div>
+  </footer>
+</Layout>
+
+<script>
+  // Vis token-værdier og kontrast direkte fra CSS, så siden altid viser sandheden.
+  const css = getComputedStyle(document.documentElement);
+  const hex = (v: string) => v.trim().toUpperCase();
+  const lum = (h: string) => {
+    const n = h.replace('#', '');
+    const [r, g, b] = [0, 2, 4].map((i) => parseInt(n.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return ((x + 0.05) / (y + 0.05)).toFixed(1).replace('.', ','); };
+  const ink = css.getPropertyValue('--color-ink').trim();
+  const paper = css.getPropertyValue('--color-paper').trim();
+  document.querySelectorAll<HTMLElement>('[data-hex]').forEach((el) => { el.textContent = hex(css.getPropertyValue(el.dataset.hex!)); });
+  document.querySelectorAll<HTMLElement>('[data-contrast]').forEach((el) => {
+    const v = css.getPropertyValue(el.dataset.contrast!).trim();
+    el.textContent = `mod ink ${ratio(v, ink)}:1 · mod paper ${ratio(v, paper)}:1`;
+  });
+
+  // Tak-besked-demo
+  document.querySelector('[data-demo-thanks]')?.addEventListener('click', () => {
+    const t = document.querySelector<HTMLElement>('[data-thanks]');
+    t?.classList.remove('hidden'); t?.classList.add('flex');
+  });
+
+  // Afspil animationen igen
+  document.querySelector('[data-replay]')?.addEventListener('click', () => {
+    const items = document.querySelectorAll<HTMLElement>('[data-replay-group] [data-reveal]');
+    items.forEach((el) => el.classList.remove('is-visible'));
+    requestAnimationFrame(() => requestAnimationFrame(() => items.forEach((el) => el.classList.add('is-visible'))));
+  });
+</script>

@@ -1,0 +1,48 @@
+---
+/** Footer: navn + tagline, kontakt, genveje, privatlivspolitik, CVR og copyright. */
+import { ArrowUp } from '@lucide/astro';
+import Logo from './Logo.astro';
+import { site, nav } from '../data/site';
+
+interface Props {
+  /** Præfiks til ankerlinks, fx "/" på undersider. */
+  base?: string;
+}
+const { base = '' } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer on-dark">
+  <div class="wrap grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:py-24">
+    <div class="lg:col-span-5">
+      <a href={base || '#top'} class="inline-block text-white" aria-label={`${site.name} – til toppen`}><Logo /></a>
+      <p class="muted mt-6 max-w-prose">{site.trade} i {site.city}. Tag, kviste, køkken, gulve, terrasser og totalentreprise.</p>
+    </div>
+
+    <div class="lg:col-span-4">
+      <p class="footer-title">Kontakt</p>
+      <ul class="mt-4 grid gap-2">
+        <li><a class="footer-link" href={site.phone.href}>{site.phone.intl}</a></li>
+        <li><a class="footer-link break-all" href={site.email.href}>{site.email.display}</a></li>
+        <li><a class="footer-link" href={site.address.mapsHref} target="_blank" rel="noopener">{site.address.street}, {site.address.postalCode} {site.address.city}</a></li>
+        <li class="muted">{site.hours.label}</li><!-- VERIFICÉR MED KUNDEN -->
+      </ul>
+    </div>
+
+    <nav class="lg:col-span-3" aria-label="Genveje">
+      <p class="footer-title">Genveje</p>
+      <ul class="mt-4 grid gap-2">
+        {nav.map((l) => <li><a class="footer-link" href={`${base}${l.href}`}>{l.label}</a></li>)}
+        <li><a class="footer-link" href="/privatlivspolitik">Privatlivspolitik</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="border-t border-line-dark">
+    <div class="wrap flex flex-wrap items-center justify-between gap-4 py-6 text-small text-white-muted">
+      <!-- DEMO: virksomhedsform mangler -->
+      <p>© {year} {site.name} <span class="ph">{site.companyForm.value}</span> · CVR: {site.cvr}</p>
+      <a class="footer-link inline-flex items-center gap-2" href="#top">Til toppen <ArrowUp class="size-4" stroke-width={2} aria-hidden="true" /></a>
+    </div>
+  </div>
+</footer>

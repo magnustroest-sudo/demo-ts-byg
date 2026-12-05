@@ -1,0 +1,153 @@
+---
+/**
+ * #projekter – 6 projekter (1 stort + 4 små + 1 bredt) med lightbox, "Fra byggepladsen"-klip
+ * og "Se flere billeder" (24 kuraterede fotos). Alt er Tonnys eget materiale.
+ */
+import { Picture, getImage } from 'astro:assets';
+import { ArrowRight, Images, ChevronDown, Play } from '@lucide/astro';
+import Lightbox from './Lightbox.astro';
+import { projects, morePhotos, clips, type Photo } from '../data/media';
+
+// Lightbox-data: én galleri-liste pr. projekt + "flere".
+const toSlides = (photos: Photo[]) =>
+  Promise.all(
+    photos.map(async (p) => {
+      const widths = [800, 1280, 1600].filter((w) => w <= p.src.width);
+      if (!widths.length) widths.push(p.src.width);
+      const imgs = await Promise.all(widths.map((width) => getImage({ src: p.src, width, format: 'webp' })));
+      const big = imgs[imgs.length - 1];
+      return {
+        src: big.src,
+        srcset: imgs.map((img, i) => `${img.src} ${widths[i]}w`).join(', '),
+        w: big.attributes.width ?? widths[widths.length - 1],
+        h: big.attributes.height ?? Math.round((widths[widths.length - 1] * p.src.height) / p.src.width),
+        alt: p.alt,
+      };
+    }),
+  );
+
+const galleries: Record<string, { title: string; note?: string; slides: Awaited<ReturnType<typeof toSlides>> }> = {};
+for (const p of projects) galleries[p.id] = { title: p.title, note: p.note, slides: await toSlides(p.photos) };
+galleries.flere = { title: 'Flere billeder', slides: await toSlides(morePhotos) };
+
+const posters = await Promise.all(clips.map((c) => getImage({ src: c.poster, width: 540, format: 'webp' })));
+
+const sizes = {
+  feature: '(min-width: 64rem) 48vw, 100vw',
+  small: '(min-width: 64rem) 23vw, 50vw',
+  wide: '(min-width: 64rem) 64vw, 100vw',
+};
+---
+
+<section id="projekter" class="section" aria-labelledby="projekter-titel">
+  <div class="wrap">
+    <div class="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-16">
+      <div class="lg:col-span-7">
+        <h2 id="projekter-titel" class="t-h2" data-reveal>Udvalgte projekter</h2>
+      </div>
+      <p class="t-lead muted max-w-prose lg:col-span-5" data-reveal style="--i:1">
+        Alle billeder er fra Tonnys egne opgaver. Tryk på et projekt for at se flere billeder.
+      </p>
+    </div>
+
+    <!-- DEMO: projektnavne er beskrivende titler, og "Nordsjælland" står i stedet for den rigtige by – spørg Tonny -->
+    <div class="projects-grid mt-12 lg:mt-16">
+      {projects.map((p, i) => (
+        <button
+          type="button"
+          class={`project-card project-card--${p.layout}`}
+          data-lightbox-open={p.id}
+          aria-label={`${p.title} – se ${p.photos.length} ${p.photos.length === 1 ? 'billede' : 'billeder'}`}
+          data-reveal
+          style={`--i:${i % 3}`}
+        >
+          <span class="project-card__media">
+            <Picture
+              src={p.photos[0].src}
+              formats={['avif', 'webp']}
+              widths={p.layout === 'small' ? [360, 540, 720] : [640, 960, 1280]}
+              sizes={sizes[p.layout]}
+              alt=""
+              loading="lazy"
+            />
+          </span>
+          <span class="project-card__body">
+            <span class="project-card__title">{p.title}</span>
+            <span class="project-card__meta">
+              <span>Nordsjælland</span> · <span class="project-card__count"><Images stroke-width={1.75} aria-hidden="true" />{p.photos.length}</span>
+            </span>
+          </span>
+        </button>
+      ))}
+      <div class="project-cta on-paper-2" data-reveal style="--i:1">
+        <p class="t-h3">Har du en opgave, der ligner?</p>
+        <div>
+          <p class="muted">Fortæl kort om opgaven – så vender Tonny tilbage.</p>
+          <a class="btn btn-primary mt-6" href="#tilbud">Få et tilbud <ArrowRight class="btn-arrow" stroke-width={2} /></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fra byggepladsen: Tonnys egne klip (H.264, uden lyd og metadata). Hentes først ved tryk. -->
+    <div class="mt-section-sm">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h3 class="t-h3" data-reveal>Fra byggepladsen</h3>
+          <p class="muted mt-3" data-reveal style="--i:1">Korte klip optaget undervejs. Tryk for at afspille.</p>
+        </div>
+      </div>
+      <ul class="clips mt-8" aria-label="Videoklip fra byggepladsen">
+        {clips.map((c, i) => (
+          <li class="clip" data-reveal style={`--i:${i}`}>
+            <span class="clip__media">
+              <video preload="none" playsinline muted loop poster={posters[i].src} aria-label={c.alt} data-clip>
+                <source src={c.src} type="video/mp4" />
+              </video>
+              <button type="button" class="clip__play" data-clip-play aria-label={`Afspil klip: ${c.title}`}>
+                <span class="clip__icon"><Play stroke-width={0} /></span>
+              </button>
+            </span>
+            <p class="mt-3 font-semibold">{c.title}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Se flere billeder: billederne hentes først, når listen foldes ud -->
+    <details class="more mt-section-sm">
+      <summary class="btn btn-outline-dark">
+        Se flere billeder ({morePhotos.length}) <ChevronDown class="more__chev" stroke-width={2} />
+      </summary>
+      <ul class="more-grid mt-8">
+        {morePhotos.map((m, i) => (
+          <li>
+            <button type="button" class="project-card" data-lightbox-open="flere" data-index={i} aria-label={`Vis stort: ${m.alt}`}>
+              <span class="project-card__media">
+                <Picture src={m.src} formats={['avif', 'webp']} widths={[300, 480]} sizes="(min-width: 64rem) 15vw, (min-width: 40rem) 30vw, 50vw" alt="" loading="lazy" />
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </details>
+  </div>
+</section>
+
+<Lightbox galleries={galleries} />
+
+<script>
+  // Videoklip: afspil ved tryk, kun ét ad gangen.
+  const videos = [...document.querySelectorAll<HTMLVideoElement>('[data-clip]')];
+  document.querySelectorAll<HTMLButtonElement>('[data-clip-play]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.clip');
+      const video = item?.querySelector<HTMLVideoElement>('[data-clip]');
+      if (!item || !video) return;
+      videos.forEach((v) => { if (v !== video) v.pause(); });
+      item.classList.add('is-playing');
+      video.controls = true;
+      video.play().catch(() => {});
+      video.focus();
+    });
+  });
+</script>

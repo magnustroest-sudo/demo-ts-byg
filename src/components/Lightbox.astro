@@ -1,0 +1,109 @@
+---
+/**
+ * Lightbox på native <dialog>: fokus holdes i dialogen, Escape lukker, og fokus vender tilbage.
+ * Åbnes af elementer med data-lightbox-open="<galleri-id>" (og evt. data-index).
+ * Navigation: knapper, piletaster og swipe.
+ */
+import { X, ArrowLeft, ArrowRight } from '@lucide/astro';
+
+interface Slide { src: string; srcset: string; w: number | string; h: number | string; alt: string }
+interface Props { galleries: Record<string, { title: string; note?: string; slides: Slide[] }> }
+const { galleries } = Astro.props;
+---
+
+<dialog class="lightbox on-dark" aria-labelledby="lb-titel" tabindex="-1" autofocus data-lightbox>
+  <div class="lightbox__bar">
+    <h2 id="lb-titel" class="t-h3 truncate" data-lb-title></h2>
+    <button type="button" class="icon-btn flex-none" aria-label="Luk billeder" data-lb-close><X stroke-width={2} /></button>
+  </div>
+  <div class="lightbox__stage" data-lb-stage>
+    <img class="lightbox__img" alt="" sizes="(min-width: 64rem) 80vw, 100vw" data-lb-img />
+  </div>
+  <div class="lightbox__foot">
+    <p class="text-small min-w-0">
+      <span class="lightbox__count" data-lb-count></span>
+      <span class="muted" data-lb-note></span>
+    </p>
+    <div class="flex flex-none gap-2" data-lb-navs>
+      <button type="button" class="icon-btn" aria-label="Forrige billede" data-lb-prev><ArrowLeft stroke-width={2} /></button>
+      <button type="button" class="icon-btn" aria-label="Næste billede" data-lb-next><ArrowRight stroke-width={2} /></button>
+    </div>
+  </div>
+</dialog>
+
+<script type="application/json" id="lightbox-data" set:html={JSON.stringify(galleries)} />
+
+<script>
+  type Slide = { src: string; srcset: string; w: number; h: number; alt: string };
+  type Gallery = { title: string; note?: string; slides: Slide[] };
+
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+  const raw = document.getElementById('lightbox-data')?.textContent;
+  if (dialog && raw) {
+    const galleries: Record<string, Gallery> = JSON.parse(raw);
+    const $ = <T extends Element>(sel: string) => dialog.querySelector<T>(sel)!;
+    const img = $<HTMLImageElement>('[data-lb-img]');
+    const title = $<HTMLElement>('[data-lb-title]');
+    const count = $<HTMLElement>('[data-lb-count]');
+    const note = $<HTMLElement>('[data-lb-note]');
+    const navs = $<HTMLElement>('[data-lb-navs]');
+    let current: Gallery | null = null;
+    let index = 0;
+
+    const preload = (s?: Slide) => { if (s) { const i = new Image(); i.srcset = s.srcset; i.sizes = img.sizes; } };
+
+    const show = (i: number) => {
+      if (!current) return;
+      const n = current.slides.length;
+      index = (i + n) % n;
+      const s = current.slides[index];
+      img.classList.add('is-loading');
+      img.onload = () => img.classList.remove('is-loading');
+      img.srcset = s.srcset;
+      img.src = s.src;
+      img.width = s.w;
+      img.height = s.h;
+      img.alt = s.alt;
+      count.textContent = n > 1 ? `${index + 1} / ${n}` : '';
+      note.textContent = index === 0 && current.note ? ` · ${current.note}` : (n > 1 ? ` · ${s.alt}` : s.alt);
+      preload(current.slides[(index + 1) % n]);
+    };
+
+    const open = (id: string, i = 0) => {
+      current = galleries[id];
+      if (!current) return;
+      title.textContent = current.title;
+      navs.hidden = current.slides.length < 2;
+      show(i);
+      dialog.showModal();
+      dialog.focus(); // ingen fokusring på krydset efter et tryk – Tab går videre til knapperne
+    };
+
+    document.addEventListener('click', (e) => {
+      const trigger = (e.target as Element).closest<HTMLElement>('[data-lightbox-open]');
+      if (!trigger) return;
+      e.preventDefault();
+      open(trigger.dataset.lightboxOpen!, Number(trigger.dataset.index ?? 0));
+    });
+
+    $('[data-lb-close]').addEventListener('click', () => dialog.close());
+    $('[data-lb-prev]').addEventListener('click', () => show(index - 1));
+    $('[data-lb-next]').addEventListener('click', () => show(index + 1));
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(index - 1);
+      if (e.key === 'ArrowRight') show(index + 1);
+    });
+    // Klik ved siden af billedet lukker
+    $('[data-lb-stage]').addEventListener('click', (e) => { if (e.target === e.currentTarget) dialog.close(); });
+
+    // Swipe
+    let x0: number | null = null;
+    dialog.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') x0 = e.clientX; });
+    dialog.addEventListener('pointerup', (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
+    });
+  }
+</script>

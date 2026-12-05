@@ -1,0 +1,19 @@
+---
+import { MapPin, Map as MapIcon, ReceiptText, Clock } from '@lucide/astro';
+import { site } from '../data/site';
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<!-- Tillidsstribe (spaak). Bedømmelsen står i rating-pillen og gentages ikke her. -->
+<ul class:list={['trust-strip', className]} aria-label="Fakta om TS-byg">
+  <li class="trust-strip__cell"><MapPin stroke-width={1.75} />{site.city}</li>
+  <!-- VERIFICÉR MED KUNDEN: serviceområde ("hele Sjælland og Hovedstadsområdet" fra den gamle side) -->
+  <li class="trust-strip__cell"><MapIcon stroke-width={1.75} />{site.serviceArea.label}</li>
+  <!-- VERIFICÉR MED KUNDEN: "Gratis og uforpligtende tilbud" fra den gamle side -->
+  <li class="trust-strip__cell"><ReceiptText stroke-width={1.75} />{site.claims.freeQuote.label}</li>
+  <!-- VERIFICÉR MED KUNDEN: åbningstider (Maps 07–17, gammel side 7–18) -->
+  <li class="trust-strip__cell"><Clock stroke-width={1.75} />{site.hours.short}</li>
+</ul>

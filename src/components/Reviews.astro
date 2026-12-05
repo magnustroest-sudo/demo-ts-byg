@@ -1,0 +1,48 @@
+---
+/**
+ * #anmeldelser – centreret: ægte bedømmelse øverst (5,0 · 4 anmeldelser), Fernandos citat stort,
+ * og de to andre mindre på én række under. Ordrette uddrag af de danske originaler.
+ * Den 4. anmeldelse er kun stjerner og vises ikke som citat.
+ */
+import { ArrowUpRight } from '@lucide/astro';
+import Stars from './Stars.astro';
+import { site, reviews } from '../data/site';
+
+const [main, ...rest] = reviews;
+---
+
+<section id="anmeldelser" class="section tone-soft" aria-labelledby="anmeldelser-titel">
+  <div class="wrap">
+    <div class="reviews-head" data-reveal>
+      <h2 id="anmeldelser-titel" class="sr-only">Anmeldelser</h2>
+      <p class="review-score" aria-hidden="true">{site.rating.value}</p>
+      <Stars class="quote-stars quote-stars--lg" />
+      <p class="text-small muted">
+        <span aria-hidden="true">{site.rating.count} anmeldelser på Google ·</span>
+        <span class="sr-only">Bedømt {site.rating.value} ud af 5 stjerner i {site.rating.count} anmeldelser på Google.</span>
+        <a class="link-arrow text-small text-text ml-1" href={site.address.mapsHref} target="_blank" rel="noopener">Se dem på Google <ArrowUpRight stroke-width={2} /></a>
+      </p>
+    </div>
+
+    <figure class="review-main" data-reveal style="--i:1">
+      <blockquote class="t-quote">“{main.text}”</blockquote>
+      <figcaption class="quote-card__who justify-center">
+        <span class="font-semibold">{main.name}</span>
+        <span class="text-small muted">via Google · {main.when}</span>
+      </figcaption>
+    </figure>
+
+    <div class="review-rest">
+      {rest.map((r, i) => (
+        <figure class="quote-card" data-reveal style={`--i:${i + 2}`}>
+          <blockquote class="quote-card__text">“{r.text}”</blockquote>
+          <figcaption class="quote-card__who">
+            <Stars class="quote-stars" />
+            <span class="font-semibold">{r.name}</span>
+            <span class="text-small muted">via Google · {r.when}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

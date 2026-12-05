@@ -1,0 +1,63 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Banner from '../components/Banner.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import Projects from '../components/Projects.astro';
+import Reviews from '../components/Reviews.astro';
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+import ClosingBand from '../components/ClosingBand.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+// VERIFICÉR MED KUNDEN: kun fornavnet "Tonny" på hele siden (title, description, hero, Om Tonny, privatlivspolitik),
+// indtil han har bekræftet efternavnet. JSON-LD har derfor ingen `founder` endnu.
+const title = 'Tømrer i Birkerød – TS-byg Nordsjælland v/ Tonny';
+const description =
+  'Tømrer og snedker i Birkerød. Tonny og TS-byg Nordsjælland klarer tag, kviste, køkken, gulve, terrasser og totalentreprise.';
+
+// LocalBusiness-schema uden aggregateRating (Googles regler for selvbetjente anmeldelser).
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  name: site.name,
+  description,
+  url: site.url,
+  image: new URL('/og.jpg', site.url).href,
+  telephone: site.phone.intl,
+  email: site.email.display,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    postalCode: site.address.postalCode,
+    addressLocality: site.address.city,
+    addressCountry: site.address.country,
+  },
+  areaServed: 'Sjælland',
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '07:00',
+      closes: '17:00',
+    },
+  ],
+};
+---
+
+<Layout title={title} description={description} jsonLd={jsonLd}>
+  <Banner />
+  <Header />
+  <main id="indhold">
+    <Hero />
+    <Services />
+    <Projects />
+    <Reviews />
+    <About />
+    <Contact />
+    <ClosingBand />
+  </main>
+  <Footer />
+</Layout>

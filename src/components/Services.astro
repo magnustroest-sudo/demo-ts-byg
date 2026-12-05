@@ -1,0 +1,75 @@
+---
+/**
+ * #ydelser – let og kompakt: fire lige høje billedkort på én række (to og to på mobil),
+ * og resten af de 11 ydelser fra den gamle side i én kort linje lige under.
+ * "Udvalgte projekter" er den store billedsektion – denne skal bare vise bredden.
+ * Teksterne beskriver kun ydelserne og det, billederne viser – ingen påstande.
+ */
+import { Picture } from 'astro:assets';
+import { ArrowRight } from '@lucide/astro';
+import tag from '../assets/flere/04-kvist-skifer.jpg';
+import koekken from '../assets/flere/08-koekken-trae.jpg';
+import gulv from '../assets/om/gulvafhoevling.jpg';
+import terrasse from '../assets/flere/01-terrasse-teglhus.jpg';
+
+const items = [
+  {
+    title: 'Tag og kviste',
+    text: 'Nyt tag, kviste og ovenlys – i tegl og skifer.',
+    img: tag,
+    alt: 'Ny kvist med hvide sprossevinduer i et skifertag',
+  },
+  {
+    title: 'Køkken og garderobe',
+    text: 'Køkkener, køkkenøer, garderober og indbyggede reoler.',
+    img: koekken,
+    alt: 'Køkken i lyst træ med grå bordplade',
+  },
+  {
+    title: 'Gulve og lofter',
+    text: 'Nye gulve og lofter – og afhøvling af gamle trægulve.',
+    img: gulv,
+    alt: 'Håndværker i TS-byg-T-shirt afhøvler et sildebensgulv i en lys stue',
+  },
+  {
+    title: 'Terrasser og hegn',
+    text: 'Terrasser, trapper, hegn og rækværk.',
+    img: terrasse,
+    alt: 'Ny terrasse i lyst træ langs et gult hus med rødt tegltag',
+  },
+];
+---
+
+<section id="ydelser" class="section-sm" aria-labelledby="ydelser-titel">
+  <div class="wrap">
+    <div class="services-head">
+      <!-- Alternativer til overskriften: "Det kan du ringe til Tonny om" · "Tag, køkken, gulv og terrasse" -->
+      <h2 id="ydelser-titel" class="t-h2" data-reveal>Fra tag til terrasse</h2>
+      <p class="muted" data-reveal style="--i:1">Tømrer- og snedkerarbejde, inde og ude.</p>
+    </div>
+
+    <ul class="services" role="list">
+      {items.map((it, i) => (
+        <li class="service" data-reveal style={`--i:${i}`}>
+          <div class="img-frame service__media">
+            <Picture
+              src={it.img}
+              formats={['avif', 'webp']}
+              widths={[320, 480, 640]}
+              sizes="(min-width: 90rem) 20rem, (min-width: 64rem) 22vw, 46vw"
+              alt={it.alt}
+              loading="lazy"
+            />
+          </div>
+          <h3 class="service__title">{it.title}</h3>
+          <p class="service__text">{it.text}</p>
+        </li>
+      ))}
+    </ul>
+
+    <p class="services-more" data-reveal>
+      Tonny laver også vinduer og døre, byg og anlæg, maler- og spartelarbejde, nedrivning, træfældning og totalentreprise.
+      <a class="link-arrow" href="#tilbud">Spørg om din opgave <ArrowRight stroke-width={2} /></a>
+    </p>
+  </div>
+</section>

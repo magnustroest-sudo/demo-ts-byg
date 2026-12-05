@@ -1,0 +1,80 @@
+---
+/**
+ * #tilbud – kontakt: telefonnummeret stort som det vigtigste, og en kort formular (navn, telefon, hvad drejer det sig om).
+ * Ingen gentagne oplysninger: e-mail, adresse og CVR står i footeren lige nedenunder.
+ * Formularen validerer navn og telefon og viser en tak-besked – sender intet.
+ */
+import { ArrowRight, CircleAlert, Check } from '@lucide/astro';
+import { site } from '../data/site';
+---
+
+<section id="tilbud" class="section tone-soft-in" aria-labelledby="tilbud-titel">
+  <div class="wrap grid gap-16 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-6">
+      <h2 id="tilbud-titel" class="t-h2" data-reveal>Ring til Tonny</h2>
+      <a class="tel-big mt-8" href={site.phone.href} data-reveal style="--i:1" aria-label={`Ring til Tonny på ${site.phone.display}`}>{site.phone.display}</a>
+      <!-- VERIFICÉR MED KUNDEN: åbningstider (Google 07–17, gammel side 7–18) og "gratis og uforpligtende tilbud" -->
+      <p class="t-lead muted mt-6 max-w-prose" data-reveal style="--i:2">{site.hours.short}. Tilbuddet er gratis og uforpligtende.</p>
+    </div>
+
+    <div class="lg:col-span-5 lg:col-start-8">
+      <h3 class="t-h3" data-reveal>Eller skriv et par linjer</h3>
+      <p class="muted mt-2" data-reveal style="--i:1">Så vender Tonny tilbage.</p>
+
+      <!-- DEMO: kobl formulartjeneste på før lancering -->
+      <form class="mt-8 grid gap-5" novalidate data-quote-form aria-describedby="tilbud-krav" data-reveal style="--i:2">
+        <div class="field" data-field>
+          <label class="field__label" for="f-navn">Navn <span class="req" aria-hidden="true">*</span></label>
+          <input class="field__control" id="f-navn" name="navn" autocomplete="name" required aria-describedby="f-navn-fejl" />
+          <p class="field__error" id="f-navn-fejl"><CircleAlert stroke-width={2} aria-hidden="true" /> Skriv dit navn.</p>
+        </div>
+        <div class="field" data-field>
+          <label class="field__label" for="f-tlf">Telefon <span class="req" aria-hidden="true">*</span></label>
+          <input class="field__control" id="f-tlf" name="telefon" type="tel" inputmode="tel" autocomplete="tel" required data-phone aria-describedby="f-tlf-fejl" />
+          <p class="field__error" id="f-tlf-fejl"><CircleAlert stroke-width={2} aria-hidden="true" /> Skriv et telefonnummer på 8 cifre.</p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="f-besked">Hvad drejer det sig om?</label>
+          <textarea class="field__control" id="f-besked" name="besked" rows="4" placeholder="Fx ny terrasse på ca. 30 m², gerne i foråret."></textarea>
+        </div>
+        <div class="flex flex-wrap items-center gap-5">
+          <button type="submit" class="btn btn-primary">Send til Tonny <ArrowRight class="btn-arrow" stroke-width={2} /></button>
+          <p class="text-small muted" id="tilbud-krav">Felter med * skal udfyldes.</p>
+        </div>
+        <div class="thanks items-start gap-4 border border-line-light bg-white p-6" role="status" tabindex="-1" data-thanks>
+          <span class="grid size-10 flex-none place-items-center bg-accent text-ink"><Check stroke-width={2.5} aria-hidden="true" /></span>
+          <div>
+            <p class="text-title font-semibold">Tak – Tonny har fået din besked</p>
+            <p class="text-small muted mt-1">Demo: formularen sender ikke noget endnu. Ring gerne på {site.phone.display} i mellemtiden.</p>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  // DEMO: validerer og viser tak-besked – intet sendes.
+  const form = document.querySelector<HTMLFormElement>('[data-quote-form]');
+  if (form) {
+    const thanks = form.querySelector<HTMLElement>('[data-thanks]')!;
+    const check = (input: HTMLInputElement) => {
+      const v = input.value.trim();
+      const ok = input.dataset.phone !== undefined ? v.replace(/\D/g, '').replace(/^45(?=\d{8}$)/, '').length === 8 : v.length > 0;
+      input.closest<HTMLElement>('[data-field]')?.classList.toggle('is-invalid', !ok);
+      input.setAttribute('aria-invalid', String(!ok));
+      return ok;
+    };
+    const inputs = [...form.querySelectorAll<HTMLInputElement>('[data-field] input')];
+    inputs.forEach((input) => input.addEventListener('blur', () => { if (input.closest('.is-invalid') || input.value) check(input); }));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const bad = inputs.filter((input) => !check(input));
+      if (bad.length) { bad[0].focus(); return; }
+      form.reset();
+      inputs.forEach((input) => input.removeAttribute('aria-invalid'));
+      thanks.classList.add('is-visible');
+      thanks.focus();
+    });
+  }
+</script>

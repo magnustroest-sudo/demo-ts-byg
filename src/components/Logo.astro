@@ -1,0 +1,34 @@
+---
+// DEMO: original vektorlogo fra kunden – hussymbolet er genskabt som SVG
+// ud fra logo-JPEG'en (assets/billeder/200001044_IMG_0632.jpeg).
+interface Props {
+  variant?: 'full' | 'mark';
+  class?: string;
+}
+const { variant = 'full', class: className = '' } = Astro.props;
+---
+
+<!-- DEMO: original vektorlogo fra kunden -->
+<span class:list={['inline-flex items-center gap-2.5 xs:gap-3', className]}>
+  <svg
+    class="h-6 w-auto flex-none xs:h-7 lg:h-8"
+    viewBox="0 0 800 375"
+    fill="currentColor"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path fill-rule="evenodd" d="M150 30 L560 95 L785 370 L350 370 Z M385 255 L425 250 L560 115 L690 275 L670 278 L670 340 L430 340 Z" />
+    <path d="M150 30 L176 44 L42 370 L8 370 Z" />
+    <rect x="380" y="5" width="70" height="80" />
+    <rect x="525" y="205" width="35" height="100" />
+    <rect x="570" y="205" width="35" height="100" />
+  </svg>
+  {
+    variant === 'full' && (
+      <span class="flex flex-col leading-none">
+        <span class="font-display text-title uppercase tracking-display">TS-byg</span>
+        <span class="mt-1 text-eyebrow font-semibold uppercase tracking-wider opacity-80 xs:tracking-widest">Nordsjælland</span>
+      </span>
+    )
+  }
+</span>

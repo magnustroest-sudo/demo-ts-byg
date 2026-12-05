@@ -1,0 +1,54 @@
+---
+/**
+ * #om-tonny – portræt-placeholder (DEMO) + varevognen og en kort tekst. Påstande fra den gamle side
+ * er markeret VERIFICÉR MED KUNDEN. Ingen CVR her – den står kun i footeren.
+ */
+import { Picture } from 'astro:assets';
+import { ArrowRight, User } from '@lucide/astro';
+import { site } from '../data/site';
+import varevogn from '../assets/om/varevogn-lift.jpg';
+---
+
+<section id="om-tonny" class="section" aria-labelledby="om-titel">
+  <div class="wrap grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+    <div class="relative pb-16 sm:pb-24 lg:col-span-5 lg:pb-20" data-reveal>
+      <!-- DEMO: portræt af Tonny mangler – den gamle side har intet billede af ham -->
+      <div class="ph-media aspect-portrait w-5/6">
+        <div class="grid justify-items-center gap-3">
+          <User stroke-width={1.25} />
+          <span class="ph-media__label">[Portræt af Tonny]</span>
+        </div>
+      </div>
+      <figure class="absolute right-0 bottom-0 w-3/5 bg-paper p-2">
+        <div class="img-frame aspect-landscape">
+          <Picture
+            src={varevogn}
+            formats={['avif', 'webp']}
+            widths={[400, 640, 800]}
+            sizes="(min-width: 64rem) 22vw, 60vw"
+            alt="TS-byg-varevognen og en lift ved et gult etagehus"
+            class="object-bottom"
+            loading="lazy"
+          />
+        </div>
+      </figure>
+    </div>
+
+    <div class="lg:col-span-6 lg:col-start-7">
+      <!-- VERIFICÉR MED KUNDEN: kun fornavnet "Tonny", indtil han har bekræftet, at efternavnet må stå på siden -->
+      <h2 id="om-titel" class="t-h2" data-reveal>Bag TS-byg står {site.ownerFirst}</h2>
+      <!-- VERIFICÉR MED KUNDEN: "mere end 20 års erfaring", "private og erhverv", område og "fuldt forsikret" (fra den gamle side) -->
+      <p class="t-lead mt-6 max-w-prose" data-reveal style="--i:1">
+        Tonny grundlagde TS-byg Nordsjælland og har {site.claims.experience.label} som tømrer og snedker.
+        Firmaet holder til i {site.city} og tager opgaver for både private og erhverv.
+      </p>
+      <p class="mt-4 max-w-prose" data-reveal style="--i:2">
+        Kunderne fremhæver grundigt arbejde med øje for detaljen – og flere har brugt ham til opgave efter opgave.
+      </p>
+      <p class="muted mt-4 max-w-prose" data-reveal style="--i:3">
+        Han arbejder i {site.serviceArea.long} og er {site.claims.insured.label}.
+      </p>
+      <a class="link-arrow mt-8" href="#tilbud" data-reveal style="--i:4">Fortæl Tonny om din opgave <ArrowRight stroke-width={2} /></a>
+    </div>
+  </div>
+</section>

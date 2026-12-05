@@ -1,0 +1,89 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Banner from '../components/Banner.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+---
+
+<Layout
+  title="Privatlivspolitik – TS-byg Nordsjælland, tømrer i Birkerød"
+  description="Sådan behandler TS-byg Nordsjælland i Birkerød dine personoplysninger, når du kontakter os eller beder om et tilbud."
+>
+  <Banner />
+  <Header mode="solid" base="/" />
+  <main id="indhold" class="section">
+    <article class="wrap prose-page">
+      <h1 class="t-h2">Privatlivspolitik</h1>
+      <p class="muted">Sidst opdateret: december 2026</p>
+      <!-- DEMO: gennemgå teksten med kunden før lancering. Felter i [ ] skal udfyldes. -->
+
+      <h2>Dataansvarlig</h2>
+      <ul>
+        <!-- VERIFICÉR MED KUNDEN: kun fornavnet, indtil efternavnet er bekræftet -->
+        <li>{site.name} <span class="ph">{site.companyForm.value}</span>, v/ {site.ownerFirst}</li>
+        <li>{site.address.street}, {site.address.postalCode} {site.address.city}</li>
+        <li>Telefon: <a href={site.phone.href}>{site.phone.display}</a> · E-mail: <a class="break-all" href={site.email.href}>{site.email.display}</a></li>
+      </ul>
+
+      <h2>Hvilke oplysninger</h2>
+      <ul>
+        <li>Navn, telefonnummer og e-mail, når du skriver eller ringer.</li>
+        <li>Adresse eller postnummer for opgaven.</li>
+        <li>Det, du fortæller om opgaven – fx beskrivelse og billeder.</li>
+        <li>Faktura- og betalingsoplysninger, hvis du bliver kunde.</li>
+        <li>Vi beder ikke om følsomme oplysninger og cpr-nummer.</li>
+      </ul>
+
+      <h2>Formål</h2>
+      <ul>
+        <li>At besvare din henvendelse og give dig et tilbud.</li>
+        <li>At planlægge og udføre opgaven.</li>
+        <li>At fakturere og overholde bogføringsloven.</li>
+      </ul>
+
+      <h2>Retsgrundlag</h2>
+      <ul>
+        <li>Tilbud og aftale: databeskyttelsesforordningens art. 6, stk. 1, litra b.</li>
+        <li>Bogføring: art. 6, stk. 1, litra c (retlig forpligtelse).</li>
+        <li>Almindelig korrespondance: art. 6, stk. 1, litra f (legitim interesse i at svare dig).</li>
+      </ul>
+
+      <h2>Opbevaring</h2>
+      <ul>
+        <li>Henvendelser, der ikke bliver til en opgave, slettes senest <span class="ph">[PERIODE, fx 6 måneder]</span> efter sidste kontakt.</li>
+        <li>Regnskabsmateriale gemmes i 5 år fra udgangen af regnskabsåret, som bogføringsloven kræver.</li>
+      </ul>
+
+      <h2>Tredjeparter</h2>
+      <ul>
+        <li>Oplysningerne sælges aldrig og bruges ikke til markedsføring.</li>
+        <li>Vi bruger databehandlere til drift af hjemmesiden og e-mail: <span class="ph">[HOSTING, FORMULARTJENESTE OG E-MAILUDBYDER]</span>.</li>
+        <li>Revisor og offentlige myndigheder får oplysninger, når loven kræver det.</li>
+      </ul>
+
+      <h2>Sikkerhed</h2>
+      <ul>
+        <li>Hjemmesiden bruger krypteret forbindelse (HTTPS).</li>
+        <li>Kun de personer, der arbejder med din opgave, har adgang til dine oplysninger.</li>
+      </ul>
+
+      <h2>Dine rettigheder</h2>
+      <ul>
+        <li>Du kan få indsigt i de oplysninger, vi har om dig.</li>
+        <li>Du kan få rettet forkerte oplysninger og få slettet oplysninger, vi ikke længere skal gemme.</li>
+        <li>Du kan gøre indsigelse mod behandlingen, få den begrænset og få dine oplysninger udleveret (dataportabilitet).</li>
+        <li>Skriv eller ring til os på kontaktoplysningerne ovenfor.</li>
+        <li>Du kan klage til Datatilsynet på <a href="https://www.datatilsynet.dk" target="_blank" rel="noopener">datatilsynet.dk</a>.</li>
+      </ul>
+
+      <h2>Cookies</h2>
+      <ul>
+        <li>Siden sætter ingen cookies til statistik eller markedsføring.</li>
+        <li>Skrifttyperne ligger på vores egen server – der hentes intet fra Google Fonts.</li>
+        <li>"Vis på kort" og "Se dem på Google" åbner Google i en ny fane. Her gælder Googles egen privatlivspolitik.</li>
+      </ul>
+    </article>
+  </main>
+  <Footer base="/" />
+</Layout>

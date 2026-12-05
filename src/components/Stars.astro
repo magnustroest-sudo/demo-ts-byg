@@ -1,0 +1,11 @@
+---
+import { Star } from '@lucide/astro';
+interface Props {
+  class?: string;
+}
+const { class: className = 'rating-pill__stars' } = Astro.props;
+---
+
+<span class={className} aria-hidden="true">
+  {[0, 1, 2, 3, 4].map(() => <Star stroke-width={1.5} />)}
+</span>

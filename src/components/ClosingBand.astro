@@ -1,0 +1,12 @@
+---
+/**
+ * Billedbånd mellem kontakt og footer: Tonnys indbyggede reol (liggende, 1920 px), der toner ind fra lys eg og ud i valnød,
+ * så siden slutter blødt i stedet for med et hårdt farveskift. Dekorativt (alt="").
+ */
+import { Picture } from 'astro:assets';
+import reol from '../assets/baand/reol.jpg';
+---
+
+<div class="band" aria-hidden="true">
+  <Picture src={reol} formats={['avif', 'webp']} widths={[640, 1080, 1600, 1920]} sizes="100vw" alt="" loading="lazy" />
+</div>

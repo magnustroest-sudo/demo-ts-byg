@@ -1,0 +1,964 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   TS-byg Nordsjælland – design tokens
+   ENESTE kilde til farver, fonte, typeskala, spacing, hjørner, skygger og
+   bevægelse. Se DESIGN.md for regler. Ingen hårdkodede værdier andre steder.
+   ========================================================================== */
+
+@theme static {
+  /* ---------- Farver (Tailwinds standardfarver er slået fra) ---------- */
+  --color-*: initial;
+  /* Palet 1 "Valnød & rav" (valgt december 2026): varm valnød i hero, lyst papir og lys eg resten af siden. */
+  --color-ink: #2a1c12;          /* valnød: hero-overlay, mørke flader (16:1 med white) */
+  --color-ink-2: #3a2a1d;        /* valnød 2: flader på mørk, rating-pille */
+  --color-paper: #f6efe4;        /* papir: lys baggrund */
+  --color-paper-2: #eadbc4;      /* lys eg: alternativ sektion, formular, placeholders */
+  --color-text: #2b2119;         /* tekst på lys (13,8:1 mod paper) */
+  --color-text-muted: #6e5f50;   /* sekundær tekst på lys (5,4:1 paper · 4,5:1 paper-2) */
+  --color-white: #fffaf3;        /* varm hvid: H1 og tekst på mørk, formularfelter */
+  --color-white-muted: #dccdb9;  /* sekundær tekst på mørk (10,6:1 mod ink) */
+  --color-line-dark: #4b3c30;    /* kanter og streger på mørk */
+  --color-line-light: #dfd0b9;   /* kanter og streger på lys */
+  --color-accent: #e8962e;       /* rav: primærknap (med ink-tekst 6,6:1), banner, markører. Aldrig tekst på lys */
+  --color-accent-deep: #9a4906;  /* rav som tekst/fokus på lys (5,5:1 paper · 4,6:1 paper-2) */
+  --color-error: #b51f32;        /* fejl på lys (5,7:1 paper · 4,8:1 paper-2) – tydeligt rød, ikke rav */
+
+  /* ---------- Fonte ---------- */
+  --font-*: initial;
+  --font-display: "Anton", "Arial Narrow", sans-serif-condensed, sans-serif;
+  --font-body: "Barlow", "Helvetica Neue", sans-serif;
+
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* ---------- Typeskala (375 → 1440 px) ---------- */
+  --text-*: initial;
+  --text-display: clamp(2.875rem, 1.5rem + 5.6vw, 6.25rem);     /* H1: 46 → 100 px */
+  --text-display--line-height: 1;     /* Ø's skråstreg (0,09em) og komma går under grundlinjen – under 1 rammer de linjen nedenunder */
+  /* Overskrifter uden for hero: Barlow 600, stort begyndelsesbogstav (ikke Anton, ikke versaler) */
+  --text-h2: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);              /* 32 → 52 px */
+  --text-h2--line-height: 1.1;
+  --text-h3: clamp(1.375rem, 1.2rem + 0.75vw, 1.75rem);         /* 22 → 28 px */
+  --text-h3--line-height: 1.2;
+  --text-phone: clamp(2.75rem, 1.6rem + 5vw, 5.5rem);           /* stort telefonnummer i kontakt: 44 → 88 px */
+  --text-phone--line-height: 1;
+  --text-stat: 2rem;                                             /* rating-tal: 32 px */
+  --text-stat--line-height: 1;
+  --text-quote: clamp(1.5rem, 1.1rem + 1.9vw, 2.625rem);        /* stort citat: 24 → 42 px */
+  --text-quote--line-height: 1.2;
+  --text-title: 1.375rem;                                        /* kort-/listetitel: 22 px */
+  --text-title--line-height: 1.2;
+  --text-lead: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);        /* 18 → 21 px */
+  --text-lead--line-height: 1.45;
+  --text-body: 1.0625rem;                                        /* 17 px */
+  --text-body--line-height: 1.55;
+  --text-small: 0.9375rem;                                       /* 15 px */
+  --text-small--line-height: 1.5;
+  --text-eyebrow: 0.8125rem;                                     /* 13 px */
+  --text-eyebrow--line-height: 1.3;
+
+  --tracking-*: initial;
+  --tracking-tight: -0.01em;
+  --tracking-normal: 0em;
+  --tracking-display: 0.005em;
+  --tracking-wide: 0.06em;
+  --tracking-wider: 0.12em;
+  --tracking-widest: 0.18em;
+
+  --leading-*: initial;
+  --leading-display: 1;
+  --leading-tight: 1.1;
+  --leading-snug: 1.25;
+  --leading-body: 1.55;
+
+  /* ---------- Spacing (4 px-grid + semantiske afstande) ---------- */
+  --spacing: 0.25rem;
+  --spacing-gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);          /* sidemargin: 16 → 44 px */
+  --spacing-section: clamp(4.5rem, 3.62rem + 3.76vw, 7rem);     /* luft i sektioner (top og bund): 72 → 112 px */
+  --spacing-section-sm: clamp(4rem, 3.3rem + 3vw, 6rem);        /* tættere sektioner: 64 → 96 px */
+  --spacing-banner: 2.5rem;                                     /* bannerhøjde: 40 px */
+  --spacing-nav: 4rem;                                          /* navigation mobil: 64 px */
+  --spacing-nav-lg: 4.75rem;                                    /* navigation desktop: 76 px */
+  --spacing-control: 3.25rem;                                   /* knap-/felthøjde: 52 px */
+  --spacing-control-sm: 2.5rem;                                 /* lille knap (nav): 40 px */
+  --spacing-band: clamp(15rem, 8rem + 28vw, 34rem);             /* billedbånd før footer: 240 → 544 px */
+
+  /* ---------- Bredder ---------- */
+  --container-*: initial;
+  --container-prose: 36rem;     /* brødtekst ~70 tegn */
+  --container-hero: 44rem;      /* hero-tekstblok */
+  --container-narrow: 52rem;
+  --container-page: 90rem;      /* maks. sidebredde: 1440 px */
+  --container-panel: 26rem;     /* mobilmenu */
+  --container-clip: 17rem;      /* videoklip i vandret række (mobil) */
+
+  /* ---------- Billedformater ---------- */
+  --aspect-portrait: 4 / 5;     /* projektkort */
+  --aspect-landscape: 3 / 2;
+  --aspect-square: 1 / 1;       /* renoveringsbånd (desktop) */
+  --aspect-story: 9 / 16;       /* stående videoklip */
+
+  /* ---------- Hjørner (kantet design) ---------- */
+  --radius-*: initial;
+  --radius-xs: 2px;             /* knapper, felter */
+  --radius-pill: 9999px;        /* kun rating-pille */
+
+  /* ---------- Skygger (sparsomt) ---------- */
+  --shadow-*: initial;
+  --shadow-panel: 0 30px 80px -24px color-mix(in srgb, var(--color-ink) 70%, transparent);
+  --shadow-lift: 0 18px 40px -22px color-mix(in srgb, var(--color-ink) 45%, transparent);
+
+  /* ---------- Bevægelse ---------- */
+  --ease-*: initial;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);   /* blød ease-out til scroll-reveal (starter roligere end ease-out) */
+  --duration-fast: 160ms;       /* hover på knapper og links */
+  --duration-base: 240ms;       /* farve-/kantskift, nav-baggrund */
+  --duration-panel: 420ms;      /* mobilmenu ind/ud */
+  --duration-reveal: 1000ms;    /* fade + glid op ved scroll – langsomt og blødt */
+  --duration-image: 700ms;      /* langsom billedzoom ved hover */
+  --stagger: 120ms;             /* forskydning mellem elementer */
+  --reveal-distance: 1rem;      /* hvor langt indhold glider op (kort = roligt) */
+  --hover-scale: 1.03;          /* billedzoom ved hover */
+  --nudge: 3px;                 /* pil glider ved hover */
+  --duration-line: 900ms;       /* hero-overskriften glider op linje for linje ved load */
+  --delay-line: 200ms;          /* før første linje starter */
+  --stagger-line: 140ms;        /* mellem linjerne */
+  --duration-zoom: 20s;         /* hero-posteren zoomer meget langsomt ind */
+  --zoom-scale: 1.06;           /* 1,00 → 1,06 */
+
+  /* ---------- Streger, fokus og glas ---------- */
+  --border-hair: 1px;           /* kanter, skillelinjer */
+  --border-bold: 1.5px;         /* knapkanter, understregninger */
+  --focus-width: 2px;
+  --focus-offset: 3px;
+  --blur-glass: 14px;           /* nav ved scroll */
+  --blur-pill: 10px;            /* rating-pille */
+  --blur-backdrop: 4px;         /* baggrund bag mobilmenu */
+  --stripe-gap: 14px;           /* stribemønster i placeholders */
+
+  /* ---------- Breakpoints (Tailwind-standard + xs til smalle telefoner) ---------- */
+  --breakpoint-xs: 22.5rem;     /* 360 px – under den strammes header og forhoveder */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--spacing-nav-lg);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    font-weight: var(--font-weight-normal);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Overskrifter: Barlow 600 med stort begyndelsesbogstav. Anton i versaler kun i hero (.t-display). */
+  h1, h2, h3 {
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-tight);
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-accent); color: var(--color-ink); }
+  /* Fokusring: accent-deep på lyse flader (5,5:1), accent på mørke (6,9:1), ink på banneret */
+  :focus-visible {
+    outline: var(--focus-width) solid var(--color-accent-deep);
+    outline-offset: var(--focus-offset);
+  }
+  :is(.on-dark, .site-header) :focus-visible { outline-color: var(--color-accent); }
+  .banner :focus-visible { outline-color: var(--color-ink); }
+  a { color: inherit; text-decoration: none; }
+  img, video { display: block; max-width: 100%; }
+}
+
+/* ==========================================================================
+   Komponenter
+   ========================================================================== */
+@layer components {
+  /* ---------- Layout ---------- */
+  .wrap {
+    width: 100%;
+    max-width: var(--container-page);
+    margin-inline: auto;
+    padding-inline: var(--spacing-gutter);
+  }
+  .section { padding-block: var(--spacing-section); }
+  .section-sm { padding-block: var(--spacing-section-sm); }
+  .on-dark { background: var(--color-ink); color: var(--color-white); }
+  .on-paper-2 { background: var(--color-paper-2); }
+  /* --rule: skillelinjer, der kan ses på begge lyse flader */
+  :root { --rule: var(--color-line-light); }
+  .on-paper-2 { --rule: color-mix(in srgb, var(--color-text) 16%, transparent); }
+  /* Bløde overgange: lys eg toner ind (og ud) over sektionens luft i stedet for en hård kant */
+  .tone-soft {
+    background: linear-gradient(180deg,
+      var(--color-paper) 0,
+      var(--color-paper-2) var(--spacing-section),
+      var(--color-paper-2) calc(100% - var(--spacing-section)),
+      var(--color-paper) 100%);
+  }
+  .tone-soft-in { background: linear-gradient(180deg, var(--color-paper) 0, var(--color-paper-2) var(--spacing-section)); }
+  .tone-soft, .tone-soft-in { --rule: color-mix(in srgb, var(--color-text) 16%, transparent); }
+
+  /* ---------- Typografi ---------- */
+  .t-display {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-normal);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-display);
+    font-size: var(--text-display);
+    line-height: var(--leading-display);
+  }
+  .t-h2 { font-size: var(--text-h2); line-height: var(--text-h2--line-height); }
+  .t-h3 { font-size: var(--text-h3); line-height: var(--text-h3--line-height); }
+  .t-lead { font-size: var(--text-lead); line-height: var(--text-lead--line-height); }
+  .t-quote {
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-medium);
+    font-size: var(--text-quote);
+    line-height: var(--text-quote--line-height);
+    letter-spacing: var(--tracking-tight);
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 3);
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-eyebrow);
+    line-height: var(--text-eyebrow--line-height);
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+  .on-dark .eyebrow { color: var(--color-white-muted); }
+  .hero .eyebrow { color: var(--color-white); } /* over foto: fuld varm hvid for kontrast */
+  /* Under 360 px: lidt tættere bogstaver, så "Tømrer & snedker · Birkerød" holder én linje ned til ~300 px */
+  @media (width < 22.5rem) { .eyebrow { letter-spacing: var(--tracking-wider); } }
+  .muted { color: var(--color-text-muted); }
+  .on-dark .muted { color: var(--color-white-muted); }
+
+  /* ---------- Knapper ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--spacing) * 2.5);
+    min-height: var(--spacing-control);
+    padding-inline: calc(var(--spacing) * 7);
+    border: var(--border-bold) solid transparent;
+    border-radius: var(--radius-xs);
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-small);
+    line-height: 1;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+  .btn svg { width: 1.125em; height: 1.125em; flex: none; transition: transform var(--duration-base) var(--ease-out); }
+  .btn:is(:hover, .is-hover) .btn-arrow { transform: translateX(var(--nudge)); }
+  .btn-sm {
+    min-height: var(--spacing-control-sm);
+    padding-inline: calc(var(--spacing) * 4.5);
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--tracking-wider);
+  }
+  .btn-block { width: 100%; }
+
+  /* Primær: rav udfyldt med valnød-tekst (6,6:1). Samme knap på mørk og lys */
+  .btn-primary { background: var(--color-accent); color: var(--color-ink); }
+  .btn-primary:is(:hover, .is-hover) { background: color-mix(in srgb, var(--color-accent) 88%, var(--color-ink)); }
+  /* Sekundær på mørk: hvid kant */
+  .btn-outline {
+    border-color: color-mix(in srgb, var(--color-white) 35%, transparent);
+    color: var(--color-white);
+  }
+  .btn-outline:is(:hover, .is-hover) {
+    border-color: var(--color-white);
+    background: color-mix(in srgb, var(--color-white) 8%, transparent);
+  }
+  /* Mørk knap på lys: valnød udfyldt (alternativ til rav, fx ved siden af en primær) */
+  .btn-dark { background: var(--color-ink); color: var(--color-white); }
+  .btn-dark:is(:hover, .is-hover) { background: var(--color-ink-2); }
+  /* Sekundær på lys */
+  .btn-outline-dark {
+    border-color: color-mix(in srgb, var(--color-ink) 30%, transparent);
+    color: var(--color-ink);
+  }
+  .btn-outline-dark:is(:hover, .is-hover) { border-color: var(--color-ink); background: color-mix(in srgb, var(--color-ink) 5%, transparent); }
+
+  /* Tekstlink med pil */
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-body);
+    border-bottom: var(--border-bold) solid var(--color-accent);
+    padding-bottom: calc(var(--spacing) * 0.5);
+    transition: border-color var(--duration-fast) var(--ease-out);
+  }
+  .link-arrow:is(:hover, .is-hover) { border-color: currentColor; }
+  .link-arrow svg { width: 1em; height: 1em; transition: transform var(--duration-base) var(--ease-out); }
+  .link-arrow:is(:hover, .is-hover) svg { transform: translateX(var(--nudge)); }
+
+  /* ---------- Rating-pille (barber) ---------- */
+  .rating-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 3.5);
+    padding: calc(var(--spacing) * 2) calc(var(--spacing) * 6) calc(var(--spacing) * 2) calc(var(--spacing) * 5);
+    border: var(--border-hair) solid color-mix(in srgb, var(--color-white) 12%, transparent);
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--color-ink-2) 72%, transparent);
+    backdrop-filter: blur(var(--blur-pill));
+    -webkit-backdrop-filter: blur(var(--blur-pill));
+    color: var(--color-white);
+    transition: border-color var(--duration-base) var(--ease-out);
+  }
+  .rating-pill:is(:hover, .is-hover) { border-color: color-mix(in srgb, var(--color-white) 30%, transparent); }
+  .rating-pill__num { font-family: var(--font-display); font-size: var(--text-stat); line-height: var(--text-stat--line-height); }
+  .rating-pill__stars { display: flex; gap: calc(var(--spacing) * 0.5); color: var(--color-accent); }
+  .rating-pill__stars svg { width: 0.875rem; height: 0.875rem; fill: currentColor; }
+  .rating-pill__text {
+    font-size: var(--text-eyebrow);
+    line-height: var(--text-eyebrow--line-height);
+    color: var(--color-white-muted);
+    margin-top: calc(var(--spacing) * 0.75);
+  }
+
+  /* ---------- Tillidsstribe (spaak) ---------- */
+  .trust-strip {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    color: var(--color-white-muted);
+    font-size: var(--text-small);
+    font-weight: var(--font-weight-medium);
+  }
+  .trust-strip::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: var(--border-hair);
+    background: linear-gradient(90deg,
+      color-mix(in srgb, var(--color-white) 4%, transparent),
+      color-mix(in srgb, var(--color-white) 16%, transparent) 30%);
+  }
+  .trust-strip__cell {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 2.5);
+    min-height: calc(var(--spacing) * 16);
+    padding-inline: calc(var(--spacing) * 4);
+    border-left: var(--border-hair) solid color-mix(in srgb, var(--color-white) 10%, transparent);
+  }
+  .trust-strip__cell:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .trust-strip__cell:nth-child(n + 3) { border-top: var(--border-hair) solid color-mix(in srgb, var(--color-white) 10%, transparent); }
+  .trust-strip__cell svg { width: 1rem; height: 1rem; color: var(--color-accent); flex: none; }
+  @media (width >= 64rem) {
+    .trust-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .trust-strip__cell { min-height: calc(var(--spacing) * 22); padding-inline: calc(var(--spacing) * 7); }
+    .trust-strip__cell:nth-child(odd) { border-left: var(--border-hair) solid color-mix(in srgb, var(--color-white) 10%, transparent); padding-left: calc(var(--spacing) * 7); }
+    .trust-strip__cell:first-child { border-left: 0; padding-left: 0; }
+    .trust-strip__cell:nth-child(n + 3) { border-top: 0; }
+  }
+
+  /* ---------- Banner (m4) ---------- */
+  .banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--spacing-banner);
+    padding-inline: var(--spacing-gutter);
+    background: var(--color-accent);
+    color: var(--color-ink);
+    font-size: var(--text-small);
+    font-weight: var(--font-weight-medium);
+    text-align: center;
+  }
+  .banner a { font-weight: var(--font-weight-semibold); text-decoration: underline; text-underline-offset: var(--focus-offset); text-decoration-thickness: var(--border-bold); }
+  .banner a:is(:hover, .is-hover) { text-decoration-thickness: calc(var(--border-bold) + var(--border-hair)); }
+
+  /* ---------- Formularfelter ---------- */
+  .field { display: grid; gap: calc(var(--spacing) * 2); }
+  .field__label {
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-small);
+    color: var(--color-text);
+  }
+  .field__label .req { color: var(--color-accent-deep); }
+  .field__control {
+    width: 100%;
+    min-height: var(--spacing-control);
+    padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+    border: var(--border-hair) solid color-mix(in srgb, var(--color-text) 28%, transparent);
+    border-radius: var(--radius-xs);
+    background: var(--color-white);
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--text-body);
+    transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+    appearance: none;
+  }
+  .field__control::placeholder { color: color-mix(in srgb, var(--color-text-muted) 70%, transparent); }
+  .field__control:is(:hover, .is-hover) { border-color: color-mix(in srgb, var(--color-ink) 35%, transparent); }
+  .field__control:focus-visible { outline: var(--focus-width) solid var(--color-accent-deep); outline-offset: var(--border-hair); border-color: var(--color-accent-deep); }
+  textarea.field__control { min-height: calc(var(--spacing) * 32); resize: vertical; }
+  .field__select { position: relative; }
+  .field__select .field__control { padding-right: calc(var(--spacing) * 11); cursor: pointer; }
+  .field__select svg { position: absolute; right: calc(var(--spacing) * 4); top: 50%; translate: 0 -50%; width: 1rem; height: 1rem; pointer-events: none; color: var(--color-text-muted); }
+  .field__hint { font-size: var(--text-small); color: var(--color-text-muted); }
+  .field__error {
+    display: none;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    font-size: var(--text-small);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-error);
+  }
+  .field__error svg { width: 1rem; height: 1rem; flex: none; }
+  .field.is-invalid .field__control { border-color: var(--color-error); box-shadow: inset 0 0 0 var(--border-hair) var(--color-error); }
+  .field.is-invalid .field__error { display: flex; }
+
+  .on-dark .field__label { color: var(--color-white-muted); }
+  .on-dark .field__label .req { color: var(--color-accent); }
+  .on-dark .field__control {
+    background: var(--color-ink-2);
+    border-color: var(--color-line-dark);
+    color: var(--color-white);
+  }
+  .on-dark .field__control::placeholder { color: color-mix(in srgb, var(--color-white-muted) 60%, transparent); }
+  .on-dark .field__control:is(:hover, .is-hover) { border-color: color-mix(in srgb, var(--color-white) 30%, transparent); }
+  .on-dark .field__control:focus-visible { outline-color: var(--color-accent); border-color: var(--color-accent); }
+  .on-dark .field__select svg { color: var(--color-white-muted); }
+  .on-dark .field__hint { color: var(--color-white-muted); }
+
+  /* Segmenteret valg (radio) */
+  .choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--spacing) * 2); }
+  .choice label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 3);
+    min-height: var(--spacing-control);
+    padding-inline: calc(var(--spacing) * 4);
+    border: var(--border-hair) solid var(--color-line-light);
+    border-radius: var(--radius-xs);
+    background: var(--color-white);
+    cursor: pointer;
+    transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+  }
+  .choice input { position: absolute; opacity: 0; pointer-events: none; }
+  .choice .dot { width: 1rem; height: 1rem; border: var(--border-bold) solid currentColor; border-radius: var(--radius-pill); flex: none; display: grid; place-items: center; opacity: 0.6; }
+  .choice .dot::after { content: ""; width: 0.4375rem; height: 0.4375rem; border-radius: var(--radius-pill); background: var(--color-accent-deep); scale: 0; transition: scale var(--duration-fast) var(--ease-out); }
+  .choice label:is(:hover, .is-hover) { border-color: color-mix(in srgb, var(--color-ink) 35%, transparent); }
+  .choice input:checked + .dot { opacity: 1; }
+  .choice input:checked + .dot::after { scale: 1; }
+  .choice label:has(input:checked) { border-color: var(--color-accent-deep); }
+  .choice label:has(input:focus-visible) { outline: var(--focus-width) solid var(--color-accent-deep); outline-offset: var(--focus-width); }
+  .on-dark .choice label { background: var(--color-ink-2); border-color: var(--color-line-dark); color: var(--color-white); }
+  .on-dark .choice label:is(:hover, .is-hover) { border-color: color-mix(in srgb, var(--color-white) 30%, transparent); }
+  .on-dark .choice .dot::after { background: var(--color-accent); }
+  .on-dark .choice label:has(input:checked) { border-color: var(--color-accent); background: color-mix(in srgb, var(--color-accent) 10%, var(--color-ink-2)); }
+  .on-dark .choice label:has(input:focus-visible) { outline-color: var(--color-accent); }
+
+  /* ---------- Kort ---------- */
+  /* Projektkort: billede + tekst under, kantet, ingen skygge */
+  .project-card { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .project-card__media { position: relative; display: block; overflow: hidden; background: var(--color-paper-2); aspect-ratio: var(--aspect-portrait); }
+  .project-card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale var(--duration-image) var(--ease-out); }
+  .project-card:is(:hover, .is-hover) .project-card__media img { scale: var(--hover-scale); }
+  .project-card__body { display: flex; justify-content: space-between; align-items: baseline; gap: calc(var(--spacing) * 4); padding-top: calc(var(--spacing) * 4); border-bottom: var(--border-hair) solid var(--rule); padding-bottom: calc(var(--spacing) * 4); }
+  .project-card__title { font-weight: var(--font-weight-semibold); font-size: var(--text-title); line-height: var(--text-title--line-height); }
+  .project-card__meta { font-size: var(--text-small); color: var(--color-text-muted); white-space: nowrap; }
+  .project-card__count { display: inline-flex; align-items: center; gap: calc(var(--spacing) * 1.5); }
+  .project-card__count svg { width: 1rem; height: 1rem; }
+
+  /* Citatkort */
+  .quote-card { border-top: var(--border-hair) solid var(--rule); padding-top: calc(var(--spacing) * 6); }
+  .quote-card__text { font-size: var(--text-lead); line-height: var(--text-lead--line-height); font-weight: var(--font-weight-medium); }
+  .quote-card__who { margin-top: calc(var(--spacing) * 5); display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--spacing) * 1) calc(var(--spacing) * 3); }
+  .quote-card__who > * { white-space: nowrap; }
+  .quote-stars { display: flex; gap: calc(var(--spacing) * 0.5); color: var(--color-accent-deep); }
+  .quote-stars svg { width: 0.875rem; height: 0.875rem; fill: currentColor; }
+  .on-dark .quote-stars { color: var(--color-accent); }
+
+  /* Ydelser: let og kompakt – fire lige høje billedkort på én række (2 × 2 under lg). Ingen forskydning, ingen numre. */
+  .services-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: calc(var(--spacing) * 2) calc(var(--spacing) * 8); }
+  .services {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(var(--spacing) * 8) calc(var(--spacing) * 4);
+    margin-top: calc(var(--spacing) * 10);
+  }
+  @media (width >= 64rem) {
+    .services { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--spacing) * 6); margin-top: calc(var(--spacing) * 12); }
+  }
+  .service__media { aspect-ratio: var(--aspect-portrait); }
+  .service__title { margin-top: calc(var(--spacing) * 4); font-size: var(--text-title); line-height: var(--text-title--line-height); }
+  .service__text { margin-top: calc(var(--spacing) * 1.5); font-size: var(--text-small); line-height: var(--text-small--line-height); color: var(--color-text-muted); }
+  @media (width < 40rem) { .service__title { font-size: var(--text-body); line-height: var(--leading-snug); } }
+  /* Resten af ydelserne: én kort linje lige under kortene, adskilt af en tynd streg */
+  .services-more {
+    margin-top: calc(var(--spacing) * 10);
+    padding-top: calc(var(--spacing) * 6);
+    border-top: var(--border-hair) solid var(--rule);
+    color: var(--color-text-muted);
+  }
+  /* Linket står på egen linje, til der er plads til det hele på én (xl) */
+  .services-more .link-arrow { display: flex; width: fit-content; margin-top: calc(var(--spacing) * 3); color: var(--color-text); white-space: nowrap; }
+  @media (width >= 80rem) { .services-more .link-arrow { display: inline-flex; margin: 0 0 0 calc(var(--spacing) * 3); } }
+
+  /* ---------- Placeholders (DEMO) ---------- */
+  .ph {
+    color: inherit;
+    border-bottom: var(--border-bold) dashed color-mix(in srgb, var(--color-accent-deep) 70%, transparent);
+    padding-bottom: calc(var(--spacing) * 0.25);
+  }
+  .on-dark .ph { border-bottom-color: color-mix(in srgb, var(--color-accent) 70%, transparent); }
+  .ph-media {
+    position: relative;
+    display: grid;
+    place-items: center;
+    gap: calc(var(--spacing) * 3);
+    background:
+      repeating-linear-gradient(135deg,
+        color-mix(in srgb, var(--color-ink) 4%, transparent) 0 var(--border-hair),
+        transparent var(--border-hair) var(--stripe-gap)),
+      var(--color-paper-2);
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+  .ph-media__label { font-weight: var(--font-weight-semibold); font-size: var(--text-eyebrow); letter-spacing: var(--tracking-widest); text-transform: uppercase; }
+  .ph-media svg { width: calc(var(--spacing) * 12); height: auto; opacity: 0.5; }
+
+  /* ---------- Navigation ---------- */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--spacing-nav);
+    margin-bottom: calc(var(--spacing-nav) * -1);
+    color: var(--color-white);
+    transition: background-color var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out);
+    border-bottom: var(--border-hair) solid transparent;
+  }
+  .site-header.is-scrolled {
+    background: color-mix(in srgb, var(--color-ink) 78%, transparent);
+    backdrop-filter: blur(var(--blur-glass)) saturate(1.2);
+    -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(1.2);
+    border-bottom-color: color-mix(in srgb, var(--color-white) 8%, transparent);
+  }
+  .site-header--solid { background: var(--color-ink); margin-bottom: 0; }
+  @media (width >= 64rem) {
+    .site-header { height: var(--spacing-nav-lg); margin-bottom: calc(var(--spacing-nav-lg) * -1); }
+    .site-header--solid { margin-bottom: 0; }
+  }
+  .nav-link {
+    position: relative;
+    white-space: nowrap;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--color-white) 86%, transparent);
+    padding-block: calc(var(--spacing) * 2);
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: var(--border-bold);
+    background: var(--color-accent);
+    scale: 0 1;
+    transform-origin: left;
+    transition: scale var(--duration-base) var(--ease-out);
+  }
+  .nav-link:is(:hover, .is-hover) { color: var(--color-white); }
+  .nav-link:is(:hover, .is-hover)::after, .nav-link[aria-current="true"]::after { scale: 1 1; }
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: var(--spacing-control-sm);
+    height: var(--spacing-control-sm);
+    border: var(--border-bold) solid color-mix(in srgb, var(--color-white) 35%, transparent);
+    border-radius: var(--radius-xs);
+    color: var(--color-white);
+    transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+  }
+  .icon-btn:is(:hover, .is-hover) { border-color: var(--color-white); background: color-mix(in srgb, var(--color-white) 8%, transparent); }
+  .icon-btn svg { width: 1.125rem; height: 1.125rem; }
+  /* Mørk variant til lyse flader (fx mobilmenuens luk-knap) */
+  .icon-btn--dark { color: var(--color-ink); border-color: color-mix(in srgb, var(--color-ink) 30%, transparent); }
+  .icon-btn--dark:is(:hover, .is-hover) { border-color: var(--color-ink); background: color-mix(in srgb, var(--color-ink) 5%, transparent); }
+
+  /* ---------- Mobilmenu (panel fra højre) ---------- */
+  .menu-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: color-mix(in srgb, var(--color-ink) 55%, transparent);
+    backdrop-filter: blur(var(--blur-backdrop));
+    -webkit-backdrop-filter: blur(var(--blur-backdrop));
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--duration-panel) var(--ease-out), visibility 0s linear var(--duration-panel);
+  }
+  .menu-panel {
+    position: fixed;
+    inset: 0 0 0 auto;
+    z-index: 70;
+    width: min(88vw, var(--container-panel));
+    display: flex;
+    flex-direction: column;
+    background: var(--color-paper);
+    color: var(--color-text);
+    box-shadow: var(--shadow-panel);
+    translate: 100% 0;
+    visibility: hidden;
+    transition: translate var(--duration-panel) var(--ease-out), visibility 0s linear var(--duration-panel);
+  }
+  .menu-open .menu-backdrop { opacity: 1; visibility: visible; transition-delay: 0s; }
+  .menu-open .menu-panel { translate: 0 0; visibility: visible; transition-delay: 0s; }
+  /* Panelet får fokus ved åbning (så fokusringen ikke lander på krydset efter et tryk) */
+  .menu-panel:focus { outline: none; }
+  .menu-panel__link {
+    display: block;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--tracking-tight);
+    padding-block: calc(var(--spacing) * 4);
+    border-bottom: var(--border-hair) solid var(--color-line-light);
+    opacity: 0;
+    translate: var(--reveal-distance) 0;
+    transition: opacity var(--duration-panel) var(--ease-out), translate var(--duration-panel) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  }
+  .menu-panel__link:is(:hover, .is-hover) { color: var(--color-accent-deep); }
+  .menu-open .menu-panel__link {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: calc(120ms + var(--i, 0) * var(--stagger)), calc(120ms + var(--i, 0) * var(--stagger)), 0s;
+  }
+
+
+  /* ---------- Billeder og billedtekster ---------- */
+  .img-frame { position: relative; display: block; overflow: hidden; background: var(--color-paper-2); }
+  .img-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .caption { margin-top: calc(var(--spacing) * 3); font-size: var(--text-small); color: var(--color-text-muted); }
+  .on-dark .caption { color: var(--color-white-muted); }
+
+  /* ---------- Projekter ---------- */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(var(--spacing) * 10) calc(var(--spacing) * 4);
+  }
+  .projects-grid > :is(.project-card--feature, .project-card--wide, .project-cta) { grid-column: 1 / -1; }
+  .project-card--wide .project-card__media { aspect-ratio: var(--aspect-landscape); }
+  /* Små kort: by og antal under titlen, så titlen ikke klemmes */
+  .project-card--small .project-card__body { flex-direction: column; gap: calc(var(--spacing) * 1); }
+  @media (width < 40rem) {
+    .project-card--small .project-card__title { font-size: var(--text-body); }
+  }
+  @media (width >= 40rem) { .projects-grid { gap: calc(var(--spacing) * 12) calc(var(--spacing) * 6); } }
+  @media (width >= 64rem) {
+    .projects-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .projects-grid > .project-card--feature { grid-column: span 6; grid-row: span 2; display: flex; flex-direction: column; }
+    .projects-grid > .project-card--feature .project-card__media { aspect-ratio: auto; flex: 1 1 auto; }
+    .projects-grid > .project-card--small { grid-column: span 3; }
+    .projects-grid > .project-card--wide { grid-column: span 8; }
+    .projects-grid > .project-cta { grid-column: span 4; }
+  }
+  .project-cta {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: calc(var(--spacing) * 10);
+    padding: calc(var(--spacing) * 8);
+  }
+
+  /* Videoklip: vandret række på mobil, 5 kolonner på desktop */
+  .clips {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(68vw, var(--container-clip));
+    gap: calc(var(--spacing) * 4);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--spacing-gutter);
+    margin-inline: calc(var(--spacing-gutter) * -1);
+    padding: 0 var(--spacing-gutter) calc(var(--spacing) * 4);
+    scrollbar-width: thin;
+  }
+  .clips > * { scroll-snap-align: start; }
+  @media (width >= 64rem) {
+    .clips { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: calc(var(--spacing) * 6); overflow: visible; margin-inline: 0; padding: 0; }
+  }
+  .clip__media { position: relative; display: block; overflow: hidden; aspect-ratio: var(--aspect-story); background: var(--color-ink); }
+  .clip__media video { width: 100%; height: 100%; object-fit: cover; }
+  .clip__play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: linear-gradient(0deg, color-mix(in srgb, var(--color-ink) 35%, transparent), transparent 50%);
+    cursor: pointer;
+  }
+  .clip__icon {
+    display: grid;
+    place-items: center;
+    width: calc(var(--spacing) * 14);
+    height: calc(var(--spacing) * 14);
+    border-radius: var(--radius-xs);
+    background: var(--color-accent);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-lift);
+    transition: scale var(--duration-fast) var(--ease-out);
+  }
+  .clip__icon svg { width: 1.375rem; height: 1.375rem; translate: 1px 0; fill: currentColor; }
+  .clip__play:is(:hover, .is-hover) .clip__icon { scale: 1.06; }
+  .clip.is-playing .clip__play { display: none; }
+
+  /* Se flere billeder */
+  .more > summary { list-style: none; }
+  .more > summary::-webkit-details-marker { display: none; }
+  .more__chev { transition: rotate var(--duration-base) var(--ease-out); }
+  .more[open] .more__chev { rotate: 180deg; }
+  .more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--spacing) * 2); }
+  @media (width >= 40rem) { .more-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--spacing) * 3); } }
+  @media (width >= 64rem) { .more-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  .more-grid .project-card__media { aspect-ratio: var(--aspect-portrait); }
+
+  /* ---------- Lightbox (<dialog>) ---------- */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--color-ink);
+    color: var(--color-white);
+    overscroll-behavior: contain;
+  }
+  .lightbox[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .lightbox::backdrop { background: transparent; }
+  .lightbox__bar { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--spacing) * 4); padding: calc(var(--spacing) * 4) var(--spacing-gutter); }
+  .lightbox__stage { position: relative; min-height: 0; touch-action: pan-y; }
+  .lightbox:focus { outline: none; }
+  /* Absolut placeret, så max-højden altid regnes af scenens højde */
+  .lightbox__img {
+    position: absolute;
+    inset: 0 var(--spacing-gutter);
+    margin: auto;
+    max-width: calc(100% - var(--spacing-gutter) * 2);
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    box-shadow: var(--shadow-lift);
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+  .lightbox__img.is-loading { opacity: 0; }
+  .lightbox__foot { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--spacing) * 4); padding: calc(var(--spacing) * 4) var(--spacing-gutter) calc(var(--spacing) * 6); }
+  .lightbox__count { font-variant-numeric: tabular-nums; color: var(--color-white-muted); }
+  :root:has(.lightbox[open]) { overflow: hidden; }
+
+  /* ---------- Anmeldelser: centreret – bedømmelse, ét stort citat, to mindre under ---------- */
+  .reviews-head { display: flex; flex-direction: column; align-items: center; gap: calc(var(--spacing) * 3); text-align: center; }
+  .review-score { font-weight: var(--font-weight-semibold); font-size: var(--text-h2); line-height: var(--text-h2--line-height); letter-spacing: var(--tracking-tight); }
+  .quote-stars--lg svg { width: calc(var(--spacing) * 5); height: calc(var(--spacing) * 5); }
+  .review-main { max-width: var(--container-narrow); margin: calc(var(--spacing) * 14) auto 0; text-align: center; }
+  .review-main blockquote { text-wrap: pretty; }
+  .review-rest { display: grid; gap: calc(var(--spacing) * 10); max-width: var(--container-narrow); margin: calc(var(--spacing) * 16) auto 0; }
+  @media (width >= 40rem) { .review-rest { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--spacing) * 10); } }
+  @media (width >= 64rem) { .review-main { margin-top: calc(var(--spacing) * 16); } .review-rest { margin-top: calc(var(--spacing) * 20); } }
+
+  /* ---------- Kontakt ---------- */
+  .tel-big {
+    display: inline-block;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-phone);
+    line-height: var(--text-phone--line-height);
+    letter-spacing: var(--tracking-tight);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    padding-bottom: calc(var(--spacing) * 2);
+    border-bottom: var(--border-bold) solid var(--color-accent);
+    transition: border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  }
+  .tel-big:is(:hover, .is-hover) { border-color: currentColor; color: var(--color-accent-deep); }
+  .thanks { display: none; }
+  .thanks.is-visible { display: flex; }
+
+  /* ---------- Billedbånd før footer (binder kontakt og footer sammen) ---------- */
+  .band { position: relative; height: var(--spacing-band); overflow: hidden; background: var(--color-paper-2); }
+  .band img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; } /* reolens hylder med lys */
+  .band::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+      var(--color-paper-2) 0%,
+      color-mix(in srgb, var(--color-paper-2) 0%, transparent) 28%,
+      color-mix(in srgb, var(--color-ink) 0%, transparent) 50%,
+      var(--color-ink) 100%);
+  }
+
+  /* ---------- Footer ---------- */
+  .footer-title { font-weight: var(--font-weight-semibold); font-size: var(--text-small); color: var(--color-white-muted); }
+  .footer-link { color: var(--color-white); transition: color var(--duration-fast) var(--ease-out); }
+  .footer-link:is(:hover, .is-hover) { color: var(--color-accent); }
+
+  /* ---------- Tekstside (privatlivspolitik) ---------- */
+  .prose-page h2 { font-size: var(--text-h3); line-height: var(--text-h3--line-height); margin-top: calc(var(--spacing) * 12); }
+  .prose-page p, .prose-page ul { margin-top: calc(var(--spacing) * 4); max-width: var(--container-prose); }
+  .prose-page ul { display: grid; gap: calc(var(--spacing) * 2); padding-left: calc(var(--spacing) * 5); list-style: square; }
+  .prose-page li::marker { color: var(--color-accent-deep); }
+  .prose-page a { text-decoration: underline; text-underline-offset: var(--focus-offset); }
+
+  /* ---------- Hero ---------- */
+  /* Banner + hero fylder præcis én skærmhøjde. Teksten står nederst til venstre (spaak). */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    min-height: calc(100svh - var(--spacing-banner));
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+  .hero__media { position: absolute; inset: 0; z-index: -1; }
+  .hero__img, .hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* Video kun fra lg og uden reduced motion (styres i Hero.astro). Fader ind over poster-billedet. */
+  .hero__video { display: none; opacity: 0; transition: opacity var(--duration-image) var(--ease-out); }
+  .hero__video.is-playing { opacity: 1; }
+  @media (width >= 64rem) { .hero__video { display: block; } }
+  /* Poster-billedet zoomer meget langsomt ind – det, man ser på mobil/tablet, hvor videoen ikke spiller */
+  .hero__img { transform-origin: 50% 60%; animation: hero-zoom var(--duration-zoom) linear both; }
+  @keyframes hero-zoom { from { scale: 1; } to { scale: var(--zoom-scale); } }
+
+  /* H1 glider op linje for linje ved load. Luft over/under i masken, så Ø's skråstreg ikke klippes. */
+  .hero-line { display: block; overflow: hidden; padding-block: 0.08em 0.14em; margin-block: -0.08em -0.14em; }
+  .hero-line > span { display: block; animation: hero-line-up var(--duration-line) var(--ease-out) both; animation-delay: calc(var(--delay-line) + var(--i, 0) * var(--stagger-line)); }
+  @keyframes hero-line-up { from { translate: 0 110%; } to { translate: 0 0; } }
+  .hero__inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: calc(var(--spacing) * 12);
+    padding-top: calc(var(--spacing-nav) + var(--spacing) * 16);
+  }
+  @media (width >= 64rem) {
+    .hero__inner { gap: calc(var(--spacing) * 16); padding-top: calc(var(--spacing-nav-lg) + var(--spacing) * 16); }
+  }
+
+  /* Overlay i valnød over terrassefotoet. Mobil/tablet (stående billede, tekst over næsten hele højden): kraftigere.
+     Desktop (tekst kun i venstre side): mørk venstre side bag teksten, let i højre side, så huset og solen står klart. */
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(0deg,
+        color-mix(in srgb, var(--color-ink) 45%, transparent),
+        color-mix(in srgb, var(--color-ink) 45%, transparent)),
+      linear-gradient(180deg,
+        color-mix(in srgb, var(--color-ink) 65%, transparent) 0%,
+        transparent 26%),
+      linear-gradient(0deg,
+        color-mix(in srgb, var(--color-ink) 92%, transparent) 0%,
+        color-mix(in srgb, var(--color-ink) 80%, transparent) 50%,
+        transparent 95%);
+  }
+  @media (width >= 64rem) {
+    .hero-overlay {
+      background:
+        linear-gradient(0deg,
+          color-mix(in srgb, var(--color-ink) 10%, transparent),
+          color-mix(in srgb, var(--color-ink) 10%, transparent)),
+        linear-gradient(180deg,
+          color-mix(in srgb, var(--color-ink) 55%, transparent) 0%,
+          transparent 20%),
+        linear-gradient(0deg,
+          color-mix(in srgb, var(--color-ink) 90%, transparent) 0%,
+          color-mix(in srgb, var(--color-ink) 62%, transparent) 16%,
+          color-mix(in srgb, var(--color-ink) 30%, transparent) 30%,
+          transparent 50%),
+        /* Venstre side i faste bredder: roligt og mørkt bag hele tekstblokken (maks. ca. 48rem), lys til højre */
+        linear-gradient(90deg,
+          color-mix(in srgb, var(--color-ink) 92%, transparent) 0,
+          color-mix(in srgb, var(--color-ink) 88%, transparent) 36rem,
+          color-mix(in srgb, var(--color-ink) 70%, transparent) 48rem,
+          color-mix(in srgb, var(--color-ink) 30%, transparent) 60rem,
+          transparent 74rem);
+    }
+  }
+}
+
+/* ==========================================================================
+   Bevægelse: fade + glid op ved load og scroll
+   Kun aktiv når JS kører (html.js), så indhold aldrig skjules uden JS.
+   ========================================================================== */
+@layer components {
+  .js [data-reveal] {
+    opacity: 0;
+    translate: 0 var(--reveal-distance);
+    transition:
+      opacity var(--duration-reveal) var(--ease-soft),
+      translate var(--duration-reveal) var(--ease-soft);
+    transition-delay: calc(var(--i, 0) * var(--stagger));
+  }
+  .js [data-reveal].is-visible { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .js [data-reveal] { opacity: 1; translate: 0 0; }
+  .menu-panel__link { opacity: 1; translate: 0 0; }
+  .hero-line > span, .hero__img { animation: none !important; translate: none; scale: none; }
+}
+
+/* Tvungne tilstande – kun til /design-system */
+@layer components {
+  .is-focus { outline: var(--focus-width) solid var(--color-accent); outline-offset: var(--focus-offset); }
+  .on-paper .is-focus, .is-focus.on-light { outline-color: var(--color-accent-deep); }
+}
